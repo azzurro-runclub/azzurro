@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Azzurro"><link rel="apple-touch-icon" href="data:image/png;base64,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"><title>Azzurro</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,600;1,800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
+<style>
+:root{--navy:#06285c;--ivory:#f8f6ef;--blue:#0a7ccf;--gold:#c6a356}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ivory);color:var(--navy);font:16px Jost,sans-serif;max-width:520px;margin:auto;padding-bottom:40px}
+h1,h2,.big,button{font-family:Jost,Futura,sans-serif;text-transform:uppercase}
+header{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;gap:12px;align-items:center;position:relative}
+header:after{content:"";position:absolute;inset:auto 0 -6px;height:6px;z-index:1;background:linear-gradient(90deg,#14864a 33%,#fff 33% 66%,#d5303e 66%)}
+h1{font:italic 800 34px/1 Jost,Futura,sans-serif;letter-spacing:.04em}
+.hero{background:linear-gradient(115deg,transparent 66%,#fff 66% 69%,transparent 69% 72%,#fff 72% 75%,transparent 75%),var(--blue);color:var(--ivory);padding:18px}
+.big{font:italic 800 112px/.9 Jost,Futura,sans-serif}.big small{font-size:28px;color:#fff}
+input[type=range]{width:100%;accent-color:#fff;margin-top:12px}
+#map{height:340px;border-block:4px solid var(--gold);z-index:0}
+section{padding:16px 18px}
+button{border:0;border-radius:40px;background:var(--navy);color:var(--ivory);font-size:20px;font-weight:600;padding:12px 18px;cursor:pointer}
+button.blue{background:var(--blue)}button.line{background:none;color:inherit;border:2px solid var(--gold)}
+.row{display:flex;gap:8px;margin-bottom:10px}.row>*{flex:1;min-width:0}
+input:not([type=range]){font:inherit;padding:11px 14px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);width:100%}
+#msg{min-height:24px;font-weight:600;margin-bottom:10px}
+h2{font-size:28px;border-bottom:4px double var(--gold);margin-bottom:8px}
+li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #06285c22;list-style:none}
+li i{font:italic 800 36px Jost,Futura,sans-serif;width:30px}li span{flex:1}
+#board li:first-child,#members li:first-child{background:var(--navy);color:var(--ivory);padding:14px;border-radius:10px;border:2px solid var(--gold)}
+ol{padding:0}details{padding:0 18px}
+body{padding-bottom:90px}.off{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:1000;display:flex;background:var(--navy);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;font-size:17px;padding:10px 0}nav .on{background:var(--blue)}
+.card{background:#fff;border-left:5px solid var(--blue);border-radius:8px;padding:12px;margin-bottom:8px}.card .row{margin:8px 0 0}
+.sub button{background:none;color:inherit;border:2px solid var(--gold);font-size:16px;padding:9px 4px}.sub button.on{background:var(--navy);color:var(--ivory)}
+.locked{opacity:.45;border-left-color:#999}
+#live{font:800 34px Jost,sans-serif;text-align:center;margin-bottom:8px}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#splash{position:fixed;inset:0;z-index:2000;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;animation:leave .35s ease 1.6s forwards}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+#splash div{color:#fff;font:italic 800 34px Jost,Futura,sans-serif;letter-spacing:.14em;margin-top:18px;opacity:0;animation:rise .45s ease .85s forwards}
+#splash div:after{content:"";display:block;height:5px;margin-top:8px;background:linear-gradient(90deg,#14864a 33%,#fff 33% 66%,#d5303e 66%)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+#loader{display:block;margin:0 auto 8px}#loader .draw{animation:loop 1.4s ease-in-out infinite}
+@keyframes loop{0%{stroke-dashoffset:1}60%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+[data-t]:not(.off),[data-p]:not(.off),#hist:not(.off),#badges:not(.off){animation:show .25s ease}
+button{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background-color .2s ease,color .2s ease,opacity .2s ease}
+button:active{transform:scale(.96)}button:disabled{opacity:.55}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.draw{stroke-dashoffset:0;animation:none!important}#loader .draw{animation:none!important}#splash{animation-delay:.4s}#splash div{animation-delay:0s}#splash circle{display:none}}
+nav{gap:6px}nav button{border:2px solid var(--gold);font-size:16px}nav button.on{border-color:#fff}
+.sw{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-weight:600;cursor:pointer}
+.sw small{display:block;font-weight:400;opacity:.65}
+input.sw,.sw input:not([type=range]){appearance:none;width:54px;height:30px;padding:0;border:0;border-radius:30px;background:#c5cad5;position:relative;cursor:pointer;flex:none;transition:.2s}
+.sw input:before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--blue)}.sw input:checked:before{left:27px}
+</style></head><body>
+<div id="splash" aria-hidden="true"><svg width="132" height="132" viewBox="0 0 56 56"><path class="draw" pathLength="1" d="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle r="4.5" fill="#c6a356" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.1s" fill="freeze" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".4 0 .2 1" path="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33"/></circle></svg><div>AZZURRO</div></div>
+<header>
+<svg width="56" height="56" viewBox="0 0 56 56" aria-label="Azzurro logo"><path d="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="47" r="5.5" fill="#c6a356" stroke="#fff" stroke-width="2"/></svg>
+<h1>Azzurro</h1></header>
+
+<div data-t="run"><div class="hero"><div class="big"><span id="num">3.0</span> <small id="unit">miles</small></div>
+<input id="dist" type="range" min="0.5" max="15" step="0.5" value="3" aria-label="Distance"></div>
+<div id="map"></div>
+
+<section>
+<div id="live" class="off"></div><div class="row"><button id="lastcard" class="off">Share run card</button></div><svg id="loader" class="off" width="64" height="64" viewBox="0 0 56 56" aria-hidden="true"><path class="draw" pathLength="1" d="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33" fill="none" stroke="#0a7ccf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="msg" role="status">Tap the map to set your start, or use your location.</div>
+<div class="row"><button class="line" id="loc">Use my location</button><button class="line" id="toggle">Use km</button></div>
+<div class="row"><button class="blue" id="go">Find a loop</button></div>
+<div class="row"><button class="blue" id="track">Start run</button><button id="finish" class="off">Finish</button></div>
+<div class="row"><button class="line" id="fav">Save this route</button></div>
+<div class="row"><input id="name" placeholder="Runner name" maxlength="20"><button id="log">Log without GPS</button></div>
+</section>
+
+
+
+</div>
+<section data-t="history" class="off"><div class="row sub"><button data-h="runs" class="on">Runs</button><button data-h="badges">Badges</button></div>
+<div id="hist"></div><div id="badges" class="off"></div></section>
+<section data-t="saved" class="off"><h2>Favorite routes</h2><div id="favs"></div></section>
+<section data-t="club" class="off"><div id="need" class="off" style="padding:20px 0;font-weight:600">Sign in on the Sign in tab to join a club.</div>
+<div id="setup" class="off"><div class="row"><input id="me" placeholder="Your name (shown to the club)" maxlength="20"></div>
+<h2>Pick a club</h2><div id="list" style="margin-bottom:14px"></div>
+<details style="padding:0 0 10px"><summary>Start your own club</summary><label class="sw" style="margin-top:10px"><span>🔒 Private club<small>Invite only</small></span><input type="checkbox" role="switch" id="priv"></label><div class="row" style="margin-top:10px"><input id="cname" placeholder="New club name" maxlength="30"><button id="create">Create</button></div></details>
+<details style="padding:0 0 10px"><summary>Have an invite link?</summary><div class="row" style="margin-top:10px"><input id="invite" placeholder="Paste invite link"><button id="join">Join</button></div></details></div>
+<div id="mine" class="off"><h2 id="title"></h2>
+<div class="row sub"><button data-c="stand" class="on">Standings</button><button data-c="more">More</button></div>
+<div data-p="stand"><div class="row sub"><button class="wkb">This week</button><button class="allb">All time</button></div><ol id="members"></ol>
+<div class="row"><button class="line" id="refresh">Refresh</button></div></div>
+<div data-p="more" class="off"><div class="row"><button class="blue" id="inv">Invite</button><button class="line" id="leave">Leave</button></div><div class="row"><button class="line off" id="vis"></button></div></div></div>
+<div id="cmsg" role="status" style="font-weight:600;margin-bottom:12px"></div>
+<div id="more"><h2>On this phone</h2>
+<div class="row"><button id="wk">This week</button><button class="line" id="all">All time</button></div><ol id="board"></ol>
+<h2>Weekly club goal</h2><div id="goaltext"></div><progress id="bar" max="1" style="width:100%;height:18px;accent-color:var(--blue)"></progress>
+<div class="row"><input id="goal" type="number" min="1" aria-label="Weekly goal"><button id="share">Share standings</button></div></div></section>
+<div data-t="club" class="off" style="padding:0 18px"><div class="row"><button class="line" id="out">Sign out</button></div></div>
+<details data-t="club" class="off"><summary>Privacy and account</summary>
+<p><b>Saved online:</b> your email, name, runs (date, distance, time, points), favorite routes including their start points, weekly goal and club.</p>
+<p><b>Club members see:</b> your name, points, distance and run count. Public club names are visible to anyone.</p>
+<p><b>Also:</b> the person who runs this site can view stored data in its database. Map and route services receive the map area and route points you request. GPS trails are not saved online.</p>
+<div class="row"><button id="del">Delete account</button></div></details>
+<section data-t="signin" class="off" style="text-align:center;padding-top:36px"><h2>Join the club</h2><p style="margin:14px 0 22px">Sign in to see clubs, sync your runs and get on the standings.</p><button id="google" style="width:100%;background:#fff;color:#06285c;border:2px solid var(--navy);text-transform:none"><b style="color:#4285f4;margin-right:10px">G</b>Continue with Google</button><div id="smsg" role="status" style="font-weight:600;margin-top:12px"></div></section>
+<nav><button data-go="run" class="on">Run</button><button data-go="history">History</button><button data-go="saved">Saved</button><button data-go="club">Club</button><button data-go="signin" id="signnav">Sign in</button></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-auth-compat.js"></script>
+<script>
+const DB_URL='https://azzurro-01-default-rtdb.firebaseio.com',API_KEY='AIzaSyADmgx70xLcu13f4QjHavQhG7UQON2KEgs';
+const V='[aeiou*]';
+const ANY=[`f+[uv*]+c*k`,`f+u+q`,`ph+u+c*k`,`n+[i*l]+g{2,}`,`f+[a*]+gg+[o*]+t`,`r+[e*]+t+[a*]+r+d`,`c+[u*]+n+t+`,`b+[i*]+t+c+h`,`wh+[o*]+r+e`,`m+[o*]+th+e*r+f`,`assh+[o*]+l`,`p+[u*]+ss+y`,`h+[i*]+tl+e*r`].map(x=>new RegExp(x));
+const WORD=/^(bull|dumb|horse)?sh[i*]+t(s|ty|head)?$|^(dumb|jack|fat)?a+ss+(es)?$|^d[i*]+ck(s|head)?$|^c[o*]+ck(s|sucker)?$|^f[a*]g+s?$|^k[i*]k[e*]s?$|^sp[i*]cs?$|^ch[i*]nks?$|^c[o*]{2}ns?$|^sl[u*]+ts?$|^n[i*]+g+(a+s?|s)?$|^kkk$|^naz[i*]s?$|^(porn|penis|vagina|rape|rapist)s?$/;
+function dirty(text){const base=String(text).normalize('NFKD').replace(/[̀-ͯ​-‏]/g,'').toLowerCase().replace(/[013457@$!|]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a','$':'s','!':'i','|':'i'})[c]);
+return['','*'].some(fill=>{const words=base.split(/\s+/).map(w=>w.replace(/[^a-z]+/g,fill).replace(/^\*+|\*+$/g,'')).filter(Boolean),joined=[];let run='';
+for(const w of words){if(w.length===1)run+=w;else{if(run)joined.push(run);run='';joined.push(w)}}if(run)joined.push(run);
+return joined.some(w=>WORD.test(w)||ANY.some(r=>r.test(w)))})}
+const clean=n=>dirty(n)?'•••':n;
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const say=t=>$('msg').textContent=t;
+let weekly=true,km=get('bl-km',false),start=get('bl-start',null),runs=get('bl-runs',[]),found=0,pin,path;
+const map=L.map('map').setView(start||[42.11,-88.034],14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap, routes by OSRM / Valhalla'}).addTo(map);
+
+function clearRoute(){if(path)path.remove();path=null;found=0}
+function setStart(p){start=p;set('bl-start',p);clearRoute();if(pin)pin.remove();
+pin=L.circleMarker(p,{radius:9,color:'#06285c',fillColor:'#c6a356',fillOpacity:1}).addTo(map);map.setView(p,14);say('Start set. Tap “Find a loop”.')}
+function show(){$('num').textContent=(+$('dist').value).toFixed(1);$('unit').textContent=km?'km':'miles';$('toggle').textContent=km?'Use miles':'Use km'}
+
+map.on('click',e=>setStart([e.latlng.lat,e.latlng.lng]));
+$('dist').oninput=()=>{clearRoute();show()};
+$('toggle').onclick=()=>{km=!km;set('bl-km',km);clearRoute();show()};
+$('loc').onclick=()=>{if(!navigator.geolocation)return say('No location here. Tap the map instead.');say('Finding you…');
+navigator.geolocation.getCurrentPosition(p=>setStart([p.coords.latitude,p.coords.longitude]),()=>say('Location is off or blocked. Tap the map instead.'),{enableHighAccuracy:true,timeout:10000})};
+
+$('go').onclick=async()=>{
+if(!start)return say('Set a start first by tapping the map.');
+clearRoute();say('Building your loop…');$('go').disabled=true;$('loader').classList.remove('off');
+const d=+$('dist').value,meters=Math.round(d*(km?1000:1609.34));
+let best=null,ask=meters,why=[];
+const ways=[len=>freeRoute(start,len,false),len=>freeRoute(start,len,true)];
+let w=0;
+for(let i=0;i<4&&w<ways.length;i++){if(i)await new Promise(z=>setTimeout(z,1100));
+try{const f=await ways[w](ask),got=f.properties.summary.distance,off=Math.abs(got-meters)/meters;
+if(!best||off<best.off)best={f,got,off};
+if(off<=.1)break;
+ask=Math.min(meters*2,Math.max(meters*.4,ask*meters/got))}catch(e){why.push(e.message);w++}}
+const error='No route service answered ('+[...new Set(why)].join(', ')+').';
+if(best){const u=km?'km':'mi';found=+(best.got/(km?1000:1609.34)).toFixed(2);
+path=L.geoJSON(best.f,{style:{color:'#0a7ccf',weight:6}}).addTo(map);map.fitBounds(path.getBounds(),{padding:[20,20]});
+say(best.off<=.1?`Loop found: ${found} ${u}.`:`Closest I found: ${found} ${u} (you asked for ${d}). Try again or move the start.`)}else say(error);
+$('go').disabled=false;$('loader').classList.add('off')};
+
+async function freeRoute([lat,lon],len,backup){
+const R=len*.75/(2*Math.PI),turn=Math.random()*2*Math.PI,ky=111320,kx=ky*Math.cos(lat*Math.PI/180);
+const cy=lat+R*Math.sin(turn)/ky,cx=lon+R*Math.cos(turn)/kx;
+const pts=[0,1,2,3,0].map(i=>{if(!i)return[lon,lat];const a=turn+Math.PI+i*Math.PI/2;return[cx+R*Math.cos(a)/kx,cy+R*Math.sin(a)/ky]});
+const url=backup?'https://valhalla1.openstreetmap.de/route?json='+encodeURIComponent(JSON.stringify({locations:pts.map(p=>({lon:p[0],lat:p[1]})),costing:'pedestrian',format:'osrm',shape_format:'geojson'}))
+:'https://routing.openstreetmap.de/routed-foot/route/v1/foot/'+pts.join(';')+'?overview=full&geometries=geojson';
+const r=await fetch(url,{signal:AbortSignal.timeout(6000)});
+if(!r.ok)throw Error((backup?'backup ':'free ')+r.status);const x=(await r.json()).routes[0];
+return{type:'Feature',geometry:x.geometry,properties:{summary:{distance:x.distance}}}}
+function board(){const t={};runs.filter(r=>!weekly||r.at>=monday()).forEach(r=>{const x=t[r.name.toLowerCase()]??={name:r.name,pts:0,km:0,n:0};x.pts+=r.pts;x.km+=r.km;x.n++});
+$('board').replaceChildren(...Object.values(t).sort((a,b)=>b.pts-a.pts).map((x,i)=>{const li=document.createElement('li');
+li.innerHTML='<i></i><span><b></b><br></span><i style="width:auto"></i>';const [rank,who,pts]=li.children;
+rank.textContent=i+1;who.firstChild.textContent=clean(x.name);who.append(`${x.n} run${x.n>1?'s':''}, ${(km?x.km:x.km/1.60934).toFixed(1)} ${km?'km':'mi'}`);pts.textContent=x.pts+' pts';return li}));
+if(!Object.keys(t).length)$('board').textContent='No runs yet. Log one to take the lead.'}
+$('toggle').addEventListener('click',board);
+$('log').onclick=()=>{const name=$('name').value.trim();if(!name)return say('Add a runner name first.');if(dirty(name))return say('That name isn’t allowed. Pick another.');
+const d=found||+$('dist').value,k=km?d:d*1.60934,pts=Math.round(k*10)+(k>=4.999?25:0);
+runs.push({name,km:k,pts,at:Date.now()});set('bl-runs',runs);set('bl-name',name);render();say(`Logged. ${name} earned ${pts} points.`)};
+
+$('name').value=get('bl-name','');if(start)setStart(start);show();board();
+
+function monday(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()}
+const unit=()=>km?'km':'mi',conv=k=>km?k:k/1.60934;
+const clock=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60);return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(t%60).padStart(2,'0')};
+let favs=get('bl-favs',[]);
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const t=b.dataset.h;document.querySelectorAll('[data-h]').forEach(e=>e.classList.toggle('on',e===b));$('hist').classList.toggle('off',t!=='runs');$('badges').classList.toggle('off',t!=='badges')});
+function streak(list){const weeks=new Set(list.map(r=>{const d=new Date(r.at);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return Math.round(d/6048e5)}));
+let best=0;for(const w of weeks){let n=1;while(weeks.has(w+n))n++;best=Math.max(best,n)}return best}
+function badges(){const me=$('name').value.trim().toLowerCase(),mine=runs.filter(r=>!me||r.name.toLowerCase()===me);
+const total=mine.reduce((a,r)=>a+r.km,0),long=Math.max(0,...mine.map(r=>r.km)),hour=r=>new Date(r.at-(r.secs||0)*1000).getHours();
+const all=[['👟','First step','Save your first run',mine.length,1],['🏅','5K club','Run 5K in one go',long>=4.999,1],['🏆','10K club','Run 10K in one go',long>=9.999,1],
+['🌅','Early bird','Start a GPS run before 8 am',mine.some(r=>r.secs&&hour(r)<8),1],['🌙','Night owl','Start a GPS run after 8 pm',mine.some(r=>r.secs&&hour(r)>=20),1],
+['🔥','On a roll','Run 3 weeks in a row',streak(mine),3],['💪','Regular','Save 10 runs',mine.length,10],['🌍','Marathon total','42.2 km (26.2 mi) all together',Math.floor(total*10)/10,42.2],
+['🐐','Goggins',km?'160.9 km all together':'100 miles all together',Math.floor(conv(total)*10)/10,km?160.9:100]];
+$('badges').replaceChildren(...all.map(([icon,name,how,have,need])=>{const done=have>=need,c=card(`${icon} ${name} · ${how}${done?' · Earned':need>1?` · ${+have}/${need}${name==='Marathon total'?' km':name==='Goggins'?' '+unit():''}`:''}`,[]);if(!done)c.classList.add('locked');return c}))}
+function drawCard(r){const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d'),font=(px,w='800',it='italic ')=>g.font=`${it}${w} ${px}px Jost, Futura, sans-serif`;
+g.fillStyle='#0a7ccf';g.fillRect(0,0,1080,1920);g.fillStyle='#fff';g.fillRect(820,0,36,1920);g.fillRect(884,0,36,1920);
+g.fillStyle='#06285c';g.fillRect(0,1340,1080,580);['#14864a','#fff','#d5303e'].forEach((col,i)=>{g.fillStyle=col;g.fillRect(i*360,1322,360,18)});
+g.save();g.translate(70,70);g.scale(3,3);g.strokeStyle='#fff';g.lineWidth=6;g.lineCap=g.lineJoin='round';g.stroke(new Path2D('M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33'));g.fillStyle='#c6a356';g.beginPath();g.arc(9,47,5.5,0,7);g.fill();g.restore();
+g.fillStyle='#fff';font(100);g.fillText('AZZURRO',270,190);
+const t=r.trail||[];if(t.length>1){const k=Math.cos(t[0][0]*Math.PI/180),xy=t.map(([a,o])=>[o*k,-a]),xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0,z=Math.min(820/(w||1e-9),900/(h||1e-9));
+const at=p=>[540+(p[0]-x0-w/2)*z,800+(p[1]-y0-h/2)*z];g.lineCap=g.lineJoin='round';
+for(const[col,width]of[['#06285c',34],['#c6a356',18]]){g.strokeStyle=col;g.lineWidth=width;g.beginPath();xy.forEach((p,i)=>g[i?'lineTo':'moveTo'](...at(p)));g.stroke()}
+g.fillStyle='#fff';g.beginPath();g.arc(...at(xy[0]),22,0,7);g.fill()}
+g.fillStyle='#fff';const big=conv(r.km).toFixed(2);font(t.length>1?230:300);const y=t.length>1?1560:900,x=70;
+if(t.length<2){g.fillStyle='#06285c';g.fillRect(0,600,1080,380);g.fillStyle='#fff'}
+g.fillText(big,x,y);font(60);g.fillText(unit().toUpperCase(),x+10,y+75);
+font(58,'600','');g.fillText(r.secs?`${clock(r.secs)}   ·   ${clock(r.secs/conv(r.km))} /${unit()}`:`${r.pts} points`,x,1750);
+font(42,'400','');g.fillText(`${r.name}   ·   ${new Date(r.at).toLocaleDateString()}`,x,1835);return c}
+async function shareCard(r){const data=drawCard(r).toDataURL('image/png'),bytes=Uint8Array.from(atob(data.split(',')[1]),x=>x.charCodeAt(0)),file=new File([bytes],'azzurro-run.png',{type:'image/png'});
+try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=data;a.download=file.name;a.click()}}catch{}}
+function card(text,buttons){const c=document.createElement('div'),row=document.createElement('div');c.className='card';c.textContent=text;row.className='row';
+buttons.forEach(([label,fn,sure])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(sure&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}fn()};row.append(b)});c.append(row);return c}
+function render(){
+board();
+$('hist').replaceChildren(...[...runs].reverse().map(r=>card(`${new Date(r.at).toLocaleDateString()} · ${r.name} · ${conv(r.km).toFixed(2)} ${unit()}${r.secs?` · ${clock(r.secs)} · ${clock(r.secs/conv(r.km))} /${unit()}`:''} · ${r.pts} pts`,[['Share card',()=>shareCard(r)],['Delete',()=>{runs.splice(runs.indexOf(r),1);set('bl-runs',runs);render()},true]])));
+if(!runs.length)$('hist').textContent='No runs yet.';
+$('favs').replaceChildren(...favs.map((f,i)=>card(`Loop ${i+1} · ${conv(f.km).toFixed(2)} ${unit()}`,[['Run it',()=>{tab('run');setStart(f.start);path=L.geoJSON(f.geo,{style:{color:'#0a7ccf',weight:6}}).addTo(map);map.fitBounds(path.getBounds());found=+conv(f.km).toFixed(2);say('Favorite loaded. Tap “Start run”.')}],['Delete',()=>{favs.splice(i,1);set('bl-favs',favs);render()},true]])));
+if(!favs.length)$('favs').textContent='Find a loop, then tap “Save this route”.';
+const done=conv(runs.filter(r=>r.at>=monday()).reduce((a,r)=>a+r.km,0)),goal=get('bl-goal',5);
+$('goal').value=goal;$('bar').value=Math.min(1,done/goal);$('goaltext').textContent=`${done.toFixed(1)} of ${goal} ${unit()} this week`;
+$('wk').className=weekly?'':'line';$('all').className=weekly?'line':'';
+document.querySelector('.wkb').classList.toggle('on',weekly);document.querySelector('.allb').classList.toggle('on',!weekly);badges()}
+function tab(t){document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('off',e.dataset.t!=t));document.querySelectorAll('[data-go]').forEach(e=>e.classList.toggle('on',e.dataset.go==t));map.invalidateSize();scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+$('wk').onclick=()=>{weekly=true;render()};$('all').onclick=()=>{weekly=false;render()};
+$('goal').onchange=()=>{set('bl-goal',Math.max(1,+$('goal').value||5));render()};
+$('toggle').addEventListener('click',render);
+$('share').onclick=async()=>{const text='Azzurro standings\n'+[...$('board').querySelectorAll('li')].map(l=>`${l.children[0].textContent}. ${l.querySelector('b').textContent} ${l.children[2].textContent}`).join('\n');
+try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('share').textContent='Copied'}}catch{}};
+$('fav').onclick=()=>{if(!path||!found)return say('Find a loop first.');favs.push({start,geo:path.toGeoJSON(),km:km?found:found*1.60934});set('bl-favs',favs);render();say('Route saved to favorites.')};
+
+let live=get('bl-live',null),watch=null,last=null,lock=null,line=null,dot=null;
+const secs=()=>live.secs+(watch===null?0:(Date.now()-live.since)/1000);
+function paint(){$('live').classList.toggle('off',!live);$('finish').classList.toggle('off',!live);$('track').textContent=!live?'Start run':watch===null?'Resume':'Pause';
+if(live)$('live').textContent=`${conv(live.km).toFixed(2)} ${unit()} · ${clock(secs())} · ${live.km>.05?clock(secs()/conv(live.km)):'--'} /${unit()}`}
+function point(p){const{latitude:a,longitude:o,accuracy}=p.coords;if(accuracy>35)return say('Waiting for a better GPS signal…');
+const here=L.latLng(a,o);if(dot)dot.setLatLng(here);else dot=L.circleMarker(here,{radius:8,color:'#fff',fillColor:'#d5303e',fillOpacity:1}).addTo(map);map.panTo(here);
+if(last){const m=map.distance(last.here,here),dt=(p.timestamp-last.at)/1000;if(m<5)return;if(m/dt<9){live.km+=m/1000;trace(here)}}else trace(here);
+last={here,at:p.timestamp};set('bl-live',live);say('Tracking. Keep your screen on.')}
+function trace(h){line.addLatLng(h);(live.trail??=[]).push([+h.lat.toFixed(5),+h.lng.toFixed(5)])}
+function pause(){if(watch===null)return;live.secs=secs();navigator.geolocation.clearWatch(watch);watch=null;last=null;lock?.release();lock=null;set('bl-live',live)}
+async function resume(){live.since=Date.now();watch=navigator.geolocation.watchPosition(point,()=>say('Location is off or blocked. Turn it on to track.'),{enableHighAccuracy:true});paint();try{lock=await navigator.wakeLock.request('screen')}catch{}}
+$('track').onclick=()=>{if(!navigator.geolocation)return say('GPS is not available here.');
+if(!live){const name=$('name').value.trim();if(!name)return say('Add a runner name first.');if(dirty(name))return say('That name isn’t allowed. Pick another.');set('bl-name',name);live={name,km:0,secs:0};$('lastcard').classList.add('off');line?.remove();line=L.polyline([],{color:'#d5303e',weight:5}).addTo(map)}
+if(watch===null){line??=L.polyline(live.trail||[],{color:'#d5303e',weight:5}).addTo(map);say('Finding GPS…');resume()}else{pause();say('Paused.')}paint()};
+$('finish').onclick=()=>{pause();if(live.km<.05)say('Too short to save, so it was discarded.');else{const pts=Math.round(live.km*10)+(live.km>=4.999?25:0);const t=live.trail||[],step=Math.ceil(t.length/200)||1,run={name:live.name,km:live.km,secs:live.secs,pts,at:Date.now(),trail:t.filter((_,i)=>i%step===0||i===t.length-1)};runs.push(run);set('bl-runs',runs);$('lastcard').onclick=()=>shareCard(run);$('lastcard').classList.remove('off');say(`Run saved. ${pts} points.`)}
+live=null;set('bl-live',null);paint();render()};
+setInterval(()=>{if(watch!==null)paint()},1000);
+if(live){live.since=Date.now();say('You have an unfinished run. Resume or finish it.')}
+paint();render();
+
+const official=n=>/az+ur+o/i.test(n);
+let club=get('bl-club',null),auth=get('bl-auth',null),token=null,until=0;if(club&&!club.apiKey)club=null;
+const csay=t=>$('cmsg').textContent=t,okDb=u=>/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebaseio\.com|firebasedatabase\.app)$/.test(u);
+const rand=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(n=>(n%36).toString(36)).join('');
+async function post(url,data){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(10000)}),j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);return j}
+function keep(apiKey,uid,refresh,id,secs){auth={apiKey,uid,refresh};set('bl-auth',auth);token=id;until=Date.now()+(secs-60)*1000}
+async function signIn(apiKey){if(auth?.apiKey!==apiKey)throw Error('NEED_LOGIN')}
+async function api(c,path,method='GET',data){if(!auth||auth.apiKey!==c.apiKey)throw Error('NEED_LOGIN');
+if(!token||Date.now()>until){const j=await post('https://securetoken.googleapis.com/v1/token?key='+c.apiKey,{grant_type:'refresh_token',refresh_token:auth.refresh});keep(c.apiKey,j.user_id,j.refresh_token,j.id_token,+j.expires_in)}
+const r=await fetch(`${c.db}${path}.json?auth=${token}`,{method,body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);return r.json()}
+const why=e=>e.message==='NEED_LOGIN'?'Sign in with Google first.':'That didn’t work ('+e.message+').';
+function stats(c){const mine=runs.filter(r=>r.name.toLowerCase()===c.me.toLowerCase()),sum=a=>({pts:a.reduce((t,r)=>t+r.pts,0),km:a.reduce((t,r)=>t+r.km,0),n:a.length});
+return{name:c.me,week:monday(),w:sum(mine.filter(r=>r.at>=monday())),prev:sum(mine.filter(r=>r.at>=monday()-6048e5&&r.at<monday())),all:sum(mine)}}
+let ctab='stand';
+const signedIn=()=>!!auth&&auth.apiKey===API_KEY;
+function panes(){$('more').classList.toggle('off',!signedIn()||!club||ctab!=='more');
+document.querySelectorAll('[data-p]').forEach(e=>e.classList.toggle('off',e.dataset.p!==ctab));
+document.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('on',e.dataset.c===ctab))}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ctab=b.dataset.c;panes()});
+const near=(a,b)=>Math.abs(a-b)<2e8,none={pts:0,km:0,n:0};
+const thisWeek=m=>near(m.week,monday())?m.w||none:none;
+const lastWeek=m=>near(m.week,monday())?m.prev||none:near(m.week,monday()-6048e5)?m.w||none:none;
+function crown(members){for(const f of[thisWeek,lastWeek]){const top=Math.max(0,...members.map(([,m])=>f(m).pts));if(top)return members.filter(([,m])=>f(m).pts===top).map(([id])=>id)}return[]}
+async function sync(){const on=signedIn();$('need').classList.toggle('off',on);$('setup').classList.toggle('off',!on||!!club);$('mine').classList.toggle('off',!on||!club);panes();if(!on||!club)return;const c=club;$('title').textContent=clean(c.title);badge($('title'),c.title);
+try{await api(c,`/clubs/${c.code}/members/${auth.uid}`,'PUT',stats(c));const d=await api(c,`/clubs/${c.code}/members`);const owner=await api(c,'/owners/'+auth.uid)===c.code;let listed=owner&&!!await api(c,'/directory/'+c.code);if(listed&&official(c.title)){await api(c,'/directory/'+c.code,'DELETE');listed=false}if(club!==c)return;$('vis').classList.toggle('off',!owner||official(c.title));$('vis').textContent=listed?'Make club private':'Make club public';$('vis').onclick=async()=>{try{await api(c,'/directory/'+c.code,listed?'DELETE':'PUT',listed?undefined:official(c.title)?{name:c.title,verified:true}:{name:c.title});sync()}catch(e){csay(why(e))}};
+const members=Object.entries(d||{}),kings=crown(members),label=(id,m)=>(kings.includes(id)?'👑 ':'')+clean(m.name);
+const rows=members.map(([id,m])=>({id,who:label(id,m),...((weekly?thisWeek(m):m.all)||none)})).sort((a,b)=>b.pts-a.pts);
+$('members').replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b><br></span><i style="width:auto"></i>';const[a,b,p]=li.children;a.textContent=i+1;b.firstChild.textContent=x.who;b.append(`${x.n} run${x.n===1?'':'s'}, ${conv(x.km).toFixed(1)} ${unit()}`);p.textContent=x.pts+' pts';if(owner&&x.id!==auth.uid){const k=document.createElement('button');k.textContent='Remove';k.style.fontSize='14px';k.onclick=async()=>{if(!k.dataset.ok){k.dataset.ok=1;k.textContent='Sure?';return}try{await api(c,`/clubs/${c.code}/banned/${x.id}`,'PUT',true);await api(c,`/clubs/${c.code}/members/${x.id}`,'DELETE');sync()}catch(e){csay(why(e))}};li.append(k)}return li}));
+csay('')}catch{csay('Could not reach the club. Check your connection, or leave and sign in again.')}}
+function enter(c){club=c;set('bl-club',c);set('bl-db',c.db);set('bl-api',c.apiKey);$('name').value=c.me;set('bl-name',c.me);$('members').replaceChildren();sync()}
+const myName=()=>{const n=$('me').value.trim();if(!n){csay('Add your name first.');return''}if(dirty(n)){csay('That name isn’t allowed. Pick another.');return''}return n};
+$('create').onclick=async()=>{const me=myName(),db=DB_URL,apiKey=API_KEY;let title=$('cname').value.trim();if(!me)return;
+if(title&&dirty(title))return csay('That club name isn’t allowed. Pick another.');csay('Working…');try{await signIn(apiKey);set('bl-db',db);set('bl-api',apiKey);const c={db,apiKey,me};
+let code=await api(c,'/owners/'+auth.uid);if(!code){if(!title)return csay('Name your club.');code=rand();await api(c,'/owners/'+auth.uid,'PUT',code)}
+c.code=code;const old=await api(c,`/clubs/${code}/name`);if(!old){if(!title)return csay('Name your club.');try{await api(c,`/clubs/${code}/name`,'PUT',title)}catch(e){return csay('That name is reserved or couldn’t be saved. Try another.')}}
+c.title=old||title;if(!old&&!$('priv').checked&&!await api(c,'/directory/'+code))await api(c,'/directory/'+code,'PUT',official(c.title)?{name:c.title,verified:true}:{name:c.title});enter(c);if(old)csay('This account already has a club, so here it is.')}catch(e){csay(why(e))}};
+$('join').onclick=async()=>{const me=myName();if(!me)return;let c;try{const[db,code,,apiKey]=JSON.parse(atob($('invite').value.split('#join=')[1].trim()));if(!okDb(db)||!apiKey||!/^[a-z0-9]{12}$/.test(code))throw 0;c={db,code,apiKey,me}}catch{return csay('That invite link doesn’t look right.')}
+csay('Joining…');try{await signIn(c.apiKey);c.title=await api(c,`/clubs/${c.code}/name`);if(!c.title)return csay('That club was not found.');enter(c)}catch(e){csay(why(e))}};
+$('inv').onclick=async()=>{const url=location.origin+location.pathname+'#join='+btoa(JSON.stringify([club.db,club.code,'',club.apiKey]));
+try{if(navigator.share)await navigator.share({title:'Join '+club.title,url});else{await navigator.clipboard.writeText(url);csay('Invite link copied.')}}catch{}};
+$('leave').onclick=async()=>{if(!$('leave').dataset.ok){$('leave').dataset.ok=1;$('leave').textContent='Tap again';return}
+try{await api(club,`/clubs/${club.code}/members/${auth.uid}`,'DELETE')}catch{return csay('Could not leave. Try again when online.')}club=null;set('bl-club',null);delete $('leave').dataset.ok;$('leave').textContent='Leave';csay('You left the club.');sync()};
+$('refresh').onclick=sync;
+const local=render;render=()=>{local();sync()};
+$('wk').onclick=document.querySelector('.wkb').onclick=()=>{weekly=true;render()};$('all').onclick=document.querySelector('.allb').onclick=()=>{weekly=false;render()};
+document.querySelector('[data-go=club]').addEventListener('click',sync);
+if(location.hash.startsWith('#join=')){$('invite').value=location.href;tab('club');$('invite').closest('details').open=true;csay(club?'Leave your current club first to join this one.':'Sign in, add your name, then tap Join.')}
+sync();
+
+function badge(el,name){if(official(name))el.insertAdjacentHTML('beforeend',' <svg width="18" height="18" viewBox="0 0 20 20" role="img" aria-label="Verified" style="vertical-align:-2px"><circle cx="10" cy="10" r="10" fill="#1da1f2"/><path d="M5 10.5l3.2 3L15 7" fill="none" stroke="#fff" stroke-width="2.6"/></svg>')}
+async function list(){if(club)return;const db=DB_URL,apiKey=API_KEY;
+try{const d=await(await fetch(db+'/directory.json',{signal:AbortSignal.timeout(10000)})).json();if(d?.error)throw 0;
+const all=Object.entries(d||{}).sort((a,b)=>!!b[1].verified-!!a[1].verified||a[1].name.localeCompare(b[1].name));
+$('list').replaceChildren(...all.map(([code,x])=>{const el=card(clean(x.name),[['Join',async()=>{const me=myName();if(!me)return;csay('Joining…');try{await signIn(apiKey);enter({db,apiKey,code,me,title:x.name})}catch(e){csay(why(e))}}]]);if(x.verified){const n=document.createElement('span');badge(n,x.name);el.insertBefore(n,el.lastChild)}return el}));
+if(!all.length)$('list').textContent='No clubs yet.'}catch{$('list').textContent='Could not load clubs. Check the database rules.'}}
+document.querySelector('[data-go=club]').addEventListener('click',list);
+$('leave').addEventListener('click',()=>setTimeout(list,1500));
+const fill=n=>{if(n&&!$('me').value)$('me').value=n.split(' ')[0].slice(0,20)};
+let fb=null;try{firebase.initializeApp({apiKey:API_KEY,authDomain:'azzurro-01.firebaseapp.com'});fb=firebase.auth()}catch{}
+$('google').onclick=async()=>{if(!fb)return $('smsg').textContent=('Google sign-in didn’t load. Check your connection and reopen the app.');
+const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+try{const{user}=await fb.signInWithPopup(provider);keep(API_KEY,user.uid,user.refreshToken,await user.getIdToken(),3600);fill(user.displayName);$('smsg').textContent=('');sync();list()}
+catch(e){$('smsg').textContent=(({'auth/unauthorized-domain':'This site isn’t in Firebase’s Authorized domains yet.','auth/operation-not-allowed':'Google sign-in isn’t turned on in Firebase yet.','auth/popup-closed-by-user':'Sign-in was closed. Tap to try again.'})[e.code]||'Couldn’t sign in. Open this site in Safari or Chrome and try again. ('+e.code+')')}};
+list();
+const fid=f=>JSON.stringify([f.start,f.km]);
+const acct=()=>({db:club?.db||DB_URL||get('bl-db',''),apiKey:club?.apiKey||API_KEY||get('bl-api','')});
+let queue=Promise.resolve();
+async function merge(){const c=acct();if(!auth||!okDb(c.db)||c.apiKey!==auth.apiKey)return;
+const path='/users/'+auth.uid,raw=await api(c,path),r=raw?JSON.parse(raw):{};
+const prev=get('bl-owner',null);if(prev&&prev!==auth.uid){runs=[];favs=[];for(const k of['bl-goal','bl-base','bl-known','bl-gone'])set(k,null)}
+const known=get('bl-known',null)||[],have=new Set([...runs.map(x=>'r'+x.at),...favs.map(x=>'f'+fid(x))]);
+const gone=new Set([...(r.gone||[]),...(get('bl-gone',null)||[]),...known.filter(k=>!have.has(k))]);
+have.forEach(k=>{if(!known.includes(k))gone.delete(k)});
+const join=(a,b,id)=>[...new Map([...a,...b].map(x=>[id(x),x])).values()].filter(x=>!gone.has(id(x)));
+runs=join(r.runs||[],runs,x=>'r'+x.at).sort((a,b)=>a.at-b.at);favs=join(r.favs||[],favs,x=>'f'+fid(x));
+const base=get('bl-base',null)||{code:null,goal:null};
+if((club?.code||null)===base.code&&r.club!==undefined){club=r.club;set('bl-club',club)}
+let goal=get('bl-goal',null);if(goal===base.goal&&r.goal)goal=r.goal;
+set('bl-runs',runs);set('bl-favs',favs);set('bl-goal',goal);set('bl-gone',[...gone]);
+await api(c,path,'PUT',JSON.stringify({runs:runs.map(({trail,...x})=>x),favs,goal,club,gone:[...gone]}));
+set('bl-owner',auth.uid);set('bl-base',{code:club?.code||null,goal});set('bl-known',[...runs.map(x=>'r'+x.at),...favs.map(x=>'f'+fid(x))]);local()}
+const cloud=()=>queue=queue.then(merge).catch(()=>csay('Sync failed. It will retry next time.'));
+const clubSync=sync;sync=async()=>{await cloud();await clubSync();authUI()};
+function authUI(){$('out').classList.toggle('off',!signedIn());$('signnav').classList.toggle('off',signedIn());if(signedIn()&&document.querySelector('[data-go=signin]').classList.contains('on'))tab('club')}
+const wipe=()=>{fb?.signOut();for(const k of['bl-runs','bl-favs','bl-goal','bl-base','bl-known','bl-gone','bl-owner','bl-club','bl-auth','bl-live','bl-name','bl-start'])localStorage.removeItem(k);location.hash='';location.reload()};
+$('out').onclick=async()=>{await cloud();wipe()};
+$('del').onclick=async()=>{const c=acct();if(!auth||!fb)return csay('Sign in first.');
+if(!$('del').dataset.ok){$('del').dataset.ok=1;$('del').textContent='Tap again';return}
+try{const u='https://identitytoolkit.googleapis.com/v1/accounts';
+const{user}=await fb.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(user.uid!==auth.uid)return csay('Choose the same Google account you’re signed in with.');keep(c.apiKey,user.uid,user.refreshToken,await user.getIdToken(true),3600);
+const del=p=>api(c,p,'DELETE'),code=await api(c,'/owners/'+auth.uid);
+if(code){await del('/directory/'+code);const all=await api(c,`/clubs/${code}/members`);for(const id in all||{})await del(`/clubs/${code}/members/${id}`);await del(`/clubs/${code}/banned`);await del(`/clubs/${code}/name`);await del('/owners/'+auth.uid)}
+if(club&&club.code!==code)await del(`/clubs/${club.code}/members/${auth.uid}`);
+await del('/users/'+auth.uid);await post(u+':delete?key='+c.apiKey,{idToken:token});wipe()}catch(e){csay(why(e))}};
+authUI();if(!signedIn())tab('signin');
+sync();
+</script></body></html>
