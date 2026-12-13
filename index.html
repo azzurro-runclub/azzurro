@@ -96,7 +96,7 @@ body.th-rosso{--navy:#3a0b0f;--ivory:#f6efe6;--blue:#c1121f}body.th-verde{--navy
 <details style="padding:0 0 10px"><summary>Have an invite link?</summary><div class="row" style="margin-top:10px"><input id="invite" placeholder="Paste invite link"><button id="join">Join</button></div></details></div>
 <div id="mine" class="off"><h2 id="title"></h2>
 <div class="row sub"><button data-c="stand" class="on">Standings</button><button data-c="more">More</button></div>
-<div data-p="stand"><div class="row sub"><button class="wkb">This week</button><button class="allb">All time</button></div><ol id="members"></ol>
+<div data-p="stand"><div class="row sub"><button class="wkb">This week</button><button class="mob">This month</button><button class="allb">All time</button></div><p id="mowin" style="font-weight:600"></p><ol id="members"></ol><div id="vsclubs" class="off"><h2>Club vs club</h2><p id="vsmsg" style="font-weight:600"></p><ol id="clubs"></ol></div>
 <div class="row"><button class="line" id="refresh">Refresh</button></div></div>
 <div data-p="more" class="off"><div class="row"><button class="blue" id="inv">Invite</button><button class="line" id="leave">Leave</button></div><div class="row"><button class="line off" id="vis"></button></div></div></div>
 <div id="cmsg" role="status" style="font-weight:600;margin-bottom:12px"></div>
@@ -107,7 +107,7 @@ body.th-rosso{--navy:#3a0b0f;--ivory:#f6efe6;--blue:#c1121f}body.th-verde{--navy
 <div data-t="club" class="off" style="padding:0 18px"><div class="row"><button class="line" id="out">Sign out</button></div></div>
 <details data-t="club" class="off"><summary>Privacy and account</summary>
 <p><b>Saved online:</b> your email, name, runs (date, distance, time, points), favorite routes including their start points, weekly goal and club.</p>
-<p><b>Club members see:</b> your name, points, distance and run count. Public club names are visible to anyone.</p>
+<p><b>Club members see:</b> your name, points, distance and run count. Public club names are visible to anyone. Monthly distances count toward a club leaderboard that signed-in users can read.</p>
 <p><b>Also:</b> the person who runs this site can view stored data in its database. Map and route services receive the map area and route points you request. GPS trails are not saved online.</p>
 <div class="row"><button id="del">Delete account</button></div></details>
 <section data-t="signin" class="off" style="text-align:center;padding-top:36px"><h2>Join the club</h2><p style="margin:14px 0 22px">Sign in to see clubs, sync your runs and get on the standings.</p><button id="google" style="width:100%;background:#fff;color:#06285c;border:2px solid var(--navy);text-transform:none"><b style="color:#4285f4;margin-right:10px">G</b>Continue with Google</button><div id="smsg" role="status" style="font-weight:600;margin-top:12px"></div></section>
@@ -130,7 +130,7 @@ const $=id=>document.getElementById(id);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const say=t=>$('msg').textContent=t;
-let weekly=true,km=get('bl-km',false),start=get('bl-start',null),runs=get('bl-runs',[]),found=0,pin,path;
+let monthly=false,weekly=true,km=get('bl-km',false),start=get('bl-start',null),runs=get('bl-runs',[]),found=0,pin,path;
 const map=L.map('map').setView(start||[42.11,-88.034],14);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap, routes by OSRM / Valhalla'}).addTo(map);
 
@@ -220,7 +220,7 @@ buttons.forEach(([label,fn,sure])=>{const b=document.createElement('button');b.t
 var THEMES=[['azzurro','Azzurro',0,['#0a7ccf','#06285c']],['tuscan','Tuscan Leather',250,['#17110c','#d4b98f']],['rosso','Rosso Corsa',150,['#c1121f','#3a0b0f']],['verde','Verde Fairway',150,['#1f7a4d','#0b3d2e']],['monaco','Monaco Noir',200,['#111111','#d4af37']],['xmas','Christmas (December)',250,['#b3202a','#0f4d2e']]];
 function themeState(){return get('bl-theme',null)||{owned:['azzurro'],active:'azzurro',at:0}}
 function applyTheme(){const t=themeState();[...document.body.classList].filter(c=>c.startsWith('th-')).forEach(c=>document.body.classList.remove(c));document.body.classList.add('th-'+t.active)}
-function bal(){const t=themeState();return runs.reduce((a,r)=>a+r.pts,0)-t.owned.reduce((a,id)=>a+(THEMES.find(x=>x[0]===id)?.[2]||0),0)}
+function bal(){const t=themeState();return runs.reduce((a,r)=>a+r.pts,0)+(t.wins||[]).reduce((a,w)=>a+(w[0]==='c'?150:100),0)-t.owned.reduce((a,id)=>a+(THEMES.find(x=>x[0]===id)?.[2]||0),0)}
 function dash(){const dk=runs.reduce((a,r)=>a+r.km,0),secs=runs.reduce((a,r)=>a+(r.secs||0),0),tk=runs.filter(r=>r.secs).reduce((a,r)=>a+r.km,0),lg=runs.reduce((a,r)=>Math.max(a,r.km),0);
 const items=[['Distance',conv(dk).toFixed(1)+' '+unit()],['Time',secs?clock(secs):'–'],['Runs',runs.length],['Avg pace',tk&&secs?clock(secs/conv(tk))+' /'+unit():'–'],['Longest',conv(lg).toFixed(1)+' '+unit()],['Points',Math.max(0,bal())]];
 $('stats').replaceChildren(...items.map(([k,v])=>{const d=document.createElement('div');d.innerHTML='<small></small><b></b>';d.children[0].textContent=k;d.children[1].textContent=v;return d}));$('shopbtn').textContent='Shop · '+Math.max(0,bal())+' pts'}
@@ -242,7 +242,7 @@ if(!favs.length)$('favs').textContent='Find a loop, then tap “Save this route�
 const done=conv(runs.filter(r=>r.at>=monday()).reduce((a,r)=>a+r.km,0)),goal=get('bl-goal',5);
 $('goal').value=goal;$('bar').value=Math.min(1,done/goal);$('goaltext').textContent=`${done.toFixed(1)} of ${goal} ${unit()} this week`;
 $('wk').className=weekly?'':'line';$('all').className=weekly?'line':'';
-document.querySelector('.wkb').classList.toggle('on',weekly);document.querySelector('.allb').classList.toggle('on',!weekly);badges();dash()}
+document.querySelector('.wkb').classList.toggle('on',weekly&&!monthly);document.querySelector('.allb').classList.toggle('on',!weekly&&!monthly);document.querySelector('.mob').classList.toggle('on',monthly);badges();dash()}
 function tab(t){document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('off',e.dataset.t!=t));document.querySelectorAll('[data-go]').forEach(e=>e.classList.toggle('on',e.dataset.go==t));map.invalidateSize();scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
 $('wk').onclick=()=>{weekly=true;render()};$('all').onclick=()=>{weekly=false;render()};
@@ -283,8 +283,25 @@ async function api(c,path,method='GET',data){if(!auth||auth.apiKey!==c.apiKey)th
 if(!token||Date.now()>until){const j=await post('https://securetoken.googleapis.com/v1/token?key='+c.apiKey,{grant_type:'refresh_token',refresh_token:auth.refresh});keep(c.apiKey,j.user_id,j.refresh_token,j.id_token,+j.expires_in)}
 const r=await fetch(`${c.db}${path}.json?auth=${token}`,{method,body:data===undefined?undefined:JSON.stringify(data),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);return r.json()}
 const why=e=>e.message==='NEED_LOGIN'?'Sign in with Google first.':'That didn’t work ('+e.message+').';
+const mkey=(o=0)=>{const d=new Date(),x=new Date(d.getFullYear(),d.getMonth()+o,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
+const moKm=(m,k)=>m.m?.k===k?m.m.km||0:m.m?.pk===k?m.m.pkm||0:0;
+function monthStats(mine){const sum=k=>mine.filter(r=>{const d=new Date(r.at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')===k}).reduce((t,r)=>t+r.km,0);return{k:mkey(),km:sum(mkey()),pk:mkey(-1),pkm:sum(mkey(-1))}}
+function monthWin(members){const k=mkey(-1);if(k<'2026-12')return'';const ran=members.filter(([,m])=>moKm(m,k)>0);if(ran.length<2)return'';const top=Math.max(...ran.map(([,m])=>moKm(m,k))),won=ran.filter(([,m])=>moKm(m,k)===top);
+if(won.some(([id])=>id===auth.uid)){const t=themeState();if(!(t.wins||[]).includes('p'+k)){t.wins=[...(t.wins||[]),'p'+k];set('bl-theme',t);render();sync()}}
+return' Last month’s winner: '+won.map(([,m])=>clean(m.name)).join(' and ')+'.'}
+async function clubRace(c){const mp=`/board/${c.code}/${auth.uid}`,now=monthStats(runs.filter(r=>r.name.toLowerCase()===c.me.toLowerCase())),old=await api(c,mp);
+if(!(old&&(old.k===now.pk||old.pk===now.pk)))now.pkm=0;await api(c,mp,'PUT',now);
+const dir=await api(c,'/directory')||{},board=await api(c,'/board')||{},last=mkey(-1);
+const total=(code,k)=>Object.values(board[code]||{}).reduce((t,m)=>t+moKm({m},k),0),rank=k=>Object.keys(dir).map(code=>({code,name:dir[code].name,km:total(code,k)})).filter(x=>x.km>0).sort((a,b)=>b.km-a.km);
+const prev=last<'2026-12'?[]:rank(last),won=prev.length>1?prev.filter(x=>x.km===prev[0].km):[];
+if(won.some(x=>x.code===c.code)&&moKm({m:board[c.code]?.[auth.uid]},last)>0){const t=themeState(),w='c'+last;if(!(t.wins||[]).includes(w)){t.wins=[...(t.wins||[]),w];set('bl-theme',t);render();sync()}}
+return{rows:rank(mkey()),won,listed:!!dir[c.code]}}
+async function showRace(c){$('vsclubs').classList.toggle('off',!monthly);try{const r=await clubRace(c);if(club!==c)return;
+$('vsmsg').textContent=(r.listed?'The top club’s runners get 150 points each.':'Only public clubs compete.')+(r.won.length?' Last month’s winner: '+r.won.map(x=>clean(x.name)).join(' and ')+'.':'');
+$('clubs').replaceChildren(...r.rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b></span><i style="width:auto"></i>';const[a,b,d]=li.children;a.textContent=i+1;b.firstChild.textContent=clean(x.name);d.textContent=conv(x.km).toFixed(1)+' '+unit();return li}))}
+catch(e){$('clubs').replaceChildren();$('vsmsg').textContent='Club leaderboard isn’t set up yet ('+e.message+').'}}
 function stats(c){const mine=runs.filter(r=>r.name.toLowerCase()===c.me.toLowerCase()),sum=a=>({pts:a.reduce((t,r)=>t+r.pts,0),km:a.reduce((t,r)=>t+r.km,0),n:a.length});
-return{name:c.me,week:monday(),w:sum(mine.filter(r=>r.at>=monday())),prev:sum(mine.filter(r=>r.at>=monday()-6048e5&&r.at<monday())),all:sum(mine)}}
+return{name:c.me,week:monday(),w:sum(mine.filter(r=>r.at>=monday())),prev:sum(mine.filter(r=>r.at>=monday()-6048e5&&r.at<monday())),all:sum(mine),m:monthStats(mine)}}
 let ctab='stand';
 const signedIn=()=>!!auth&&auth.apiKey===API_KEY;
 function panes(){$('more').classList.toggle('off',!signedIn()||!club||ctab!=='more');
@@ -296,11 +313,12 @@ const thisWeek=m=>near(m.week,monday())?m.w||none:none;
 const lastWeek=m=>near(m.week,monday())?m.prev||none:near(m.week,monday()-6048e5)?m.w||none:none;
 function crown(members){for(const f of[thisWeek,lastWeek]){const top=Math.max(0,...members.map(([,m])=>f(m).pts));if(top)return members.filter(([,m])=>f(m).pts===top).map(([id])=>id)}return[]}
 async function sync(){const on=signedIn();$('need').classList.toggle('off',on);$('setup').classList.toggle('off',!on||!!club);$('mine').classList.toggle('off',!on||!club);panes();if(!on||!club)return;const c=club;$('title').textContent=clean(c.title);badge($('title'),c.title);
-try{await api(c,`/clubs/${c.code}/members/${auth.uid}`,'PUT',stats(c));const d=await api(c,`/clubs/${c.code}/members`);const owner=await api(c,'/owners/'+auth.uid)===c.code;let listed=owner&&!!await api(c,'/directory/'+c.code);if(club!==c)return;$('vis').classList.toggle('off',!owner);$('vis').textContent=listed?'Make club private':'Make club public';$('vis').onclick=async()=>{try{await api(c,'/directory/'+c.code,listed?'DELETE':'PUT',listed?undefined:official(c.title)?{name:c.title,verified:true}:{name:c.title});sync()}catch(e){csay(why(e))}};
+try{const mp=`/clubs/${c.code}/members/${auth.uid}`;try{await api(c,mp,'PUT',stats(c))}catch(e){const{m,...old}=stats(c);await api(c,mp,'PUT',old)}const d=await api(c,`/clubs/${c.code}/members`);const owner=await api(c,'/owners/'+auth.uid)===c.code;let listed=owner&&!!await api(c,'/directory/'+c.code);if(club!==c)return;$('vis').classList.toggle('off',!owner);$('vis').textContent=listed?'Make club private':'Make club public';$('vis').onclick=async()=>{try{await api(c,'/directory/'+c.code,listed?'DELETE':'PUT',listed?undefined:official(c.title)?{name:c.title,verified:true}:{name:c.title});sync()}catch(e){csay(why(e))}};
 const members=Object.entries(d||{}),kings=crown(members),label=(id,m)=>(kings.includes(id)?'👑 ':'')+clean(m.name);
-const rows=members.map(([id,m])=>({id,who:label(id,m),...((weekly?thisWeek(m):m.all)||none)})).sort((a,b)=>b.pts-a.pts);
-$('members').replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b><br></span><i style="width:auto"></i>';const[a,b,p]=li.children;a.textContent=i+1;b.firstChild.textContent=x.who;b.append(`${x.n} run${x.n===1?'':'s'}, ${conv(x.km).toFixed(1)} ${unit()}`);p.textContent=x.pts+' pts';if(owner&&x.id!==auth.uid){const k=document.createElement('button');k.textContent='Remove';k.style.fontSize='14px';k.onclick=async()=>{if(!k.dataset.ok){k.dataset.ok=1;k.textContent='Sure?';return}try{await api(c,`/clubs/${c.code}/banned/${x.id}`,'PUT',true);await api(c,`/clubs/${c.code}/members/${x.id}`,'DELETE');sync()}catch(e){csay(why(e))}};li.append(k)}return li}));
-csay('')}catch(e){csay('Could not reach the club ('+((e&&e.message)||'error')+'). Check your connection, or leave and sign in again.')}}
+const rows=members.map(([id,m])=>({id,who:label(id,m),...((weekly?thisWeek(m):m.all)||none),mk:moKm(m,mkey())})).sort((a,b)=>monthly?b.mk-a.mk:b.pts-a.pts);
+$('mowin').textContent=monthly?'Most distance in your club this month wins 100 points.'+monthWin(members):(monthWin(members),'');
+$('members').replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b><br></span><i style="width:auto"></i>';const[a,b,p]=li.children;a.textContent=i+1;b.firstChild.textContent=x.who;b.append(monthly?'This month':`${x.n} run${x.n===1?'':'s'}, ${conv(x.km).toFixed(1)} ${unit()}`);p.textContent=monthly?conv(x.mk).toFixed(1)+' '+unit():x.pts+' pts';if(owner&&x.id!==auth.uid){const k=document.createElement('button');k.textContent='Remove';k.style.fontSize='14px';k.onclick=async()=>{if(!k.dataset.ok){k.dataset.ok=1;k.textContent='Sure?';return}try{await api(c,`/clubs/${c.code}/banned/${x.id}`,'PUT',true);await api(c,`/clubs/${c.code}/members/${x.id}`,'DELETE');sync()}catch(e){csay(why(e))}};li.append(k)}return li}));
+csay('');showRace(c)}catch(e){csay('Could not reach the club ('+((e&&e.message)||'error')+'). Check your connection, or leave and sign in again.')}}
 function enter(c){club=c;set('bl-club',c);set('bl-db',c.db);set('bl-api',c.apiKey);$('name').value=c.me;set('bl-name',c.me);$('members').replaceChildren();sync()}
 const myName=()=>{const n=$('me').value.trim();if(!n){csay('Add your name first.');return''}if(dirty(n)){csay('That name isn’t allowed. Pick another.');return''}return n};
 $('create').onclick=async()=>{const me=myName(),db=DB_URL,apiKey=API_KEY;let title=$('cname').value.trim();if(!me)return;
@@ -316,7 +334,7 @@ $('leave').onclick=async()=>{if(!$('leave').dataset.ok){$('leave').dataset.ok=1;
 try{await api(club,`/clubs/${club.code}/members/${auth.uid}`,'DELETE')}catch{return csay('Could not leave. Try again when online.')}club=null;set('bl-club',null);delete $('leave').dataset.ok;$('leave').textContent='Leave';csay('You left the club.');sync()};
 $('refresh').onclick=sync;
 const local=render;render=()=>{local();sync()};
-$('wk').onclick=document.querySelector('.wkb').onclick=()=>{weekly=true;render()};$('all').onclick=document.querySelector('.allb').onclick=()=>{weekly=false;render()};
+$('wk').onclick=document.querySelector('.wkb').onclick=()=>{monthly=false;weekly=true;render();sync()};$('all').onclick=document.querySelector('.allb').onclick=()=>{monthly=false;weekly=false;render();sync()};document.querySelector('.mob').onclick=()=>{monthly=true;render();sync()};
 document.querySelector('[data-go=club]').addEventListener('click',sync);
 if(location.hash.startsWith('#join=')){$('invite').value=location.href;tab('club');$('invite').closest('details').open=true;csay(club?'Leave your current club first to join this one.':'Sign in, add your name, then tap Join.')}
 sync();
@@ -347,7 +365,7 @@ const gone=new Set([...(r.gone||[]),...(get('bl-gone',null)||[]),...known.filter
 have.forEach(k=>{if(!known.includes(k))gone.delete(k)});
 const join=(a,b,id)=>[...new Map([...a,...b].map(x=>[id(x),x])).values()].filter(x=>!gone.has(id(x)));
 runs=join(r.runs||[],runs,x=>'r'+x.at).sort((a,b)=>a.at-b.at);favs=join(r.favs||[],favs,x=>'f'+fid(x));
-const lt=themeState(),ct=r.themes||{owned:['azzurro'],active:'azzurro',at:0},th={owned:[...new Set([...lt.owned,...ct.owned])],active:ct.at>lt.at?ct.active:lt.active,at:Math.max(ct.at,lt.at)};if(!th.owned.includes(th.active))th.active='azzurro';set('bl-theme',th);applyTheme();
+const lt=themeState(),ct=r.themes||{owned:['azzurro'],active:'azzurro',at:0},th={owned:[...new Set([...lt.owned,...ct.owned])],active:ct.at>lt.at?ct.active:lt.active,at:Math.max(ct.at,lt.at),wins:[...new Set([...(lt.wins||[]),...(ct.wins||[])])]};if(!th.owned.includes(th.active))th.active='azzurro';set('bl-theme',th);applyTheme();
 const base=get('bl-base',null)||{code:null,goal:null};
 if((club?.code||null)===base.code&&r.club!==undefined){club=r.club;set('bl-club',club)}
 let goal=get('bl-goal',null);if(goal===base.goal&&r.goal)goal=r.goal;
@@ -364,6 +382,7 @@ if(!$('del').dataset.ok){$('del').dataset.ok=1;$('del').textContent='Tap again';
 try{const u='https://identitytoolkit.googleapis.com/v1/accounts';
 const{user}=await fb.signInWithPopup(new firebase.auth.GoogleAuthProvider());if(user.uid!==auth.uid)return csay('Choose the same Google account you’re signed in with.');keep(c.apiKey,user.uid,user.refreshToken,await user.getIdToken(true),3600);
 const del=p=>api(c,p,'DELETE'),code=await api(c,'/owners/'+auth.uid);
+for(const x of new Set([code,club?.code]))if(x)await del(`/board/${x}/${auth.uid}`).catch(()=>{});
 if(code){await del('/directory/'+code);const all=await api(c,`/clubs/${code}/members`);for(const id in all||{})await del(`/clubs/${code}/members/${id}`);await del(`/clubs/${code}/banned`);await del(`/clubs/${code}/name`);await del('/owners/'+auth.uid)}
 if(club&&club.code!==code)await del(`/clubs/${club.code}/members/${auth.uid}`);
 await del('/users/'+auth.uid);await post(u+':delete?key='+c.apiKey,{idToken:token});wipe()}catch(e){csay(why(e))}};
