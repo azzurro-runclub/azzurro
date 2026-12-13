@@ -326,7 +326,7 @@ let goal=get('bl-goal',null);if(goal===base.goal&&r.goal)goal=r.goal;
 set('bl-runs',runs);set('bl-favs',favs);set('bl-goal',goal);set('bl-gone',[...gone]);
 await api(c,path,'PUT',JSON.stringify({runs:runs.map(({trail,...x})=>x),favs,goal,club,gone:[...gone]}));
 set('bl-owner',auth.uid);set('bl-base',{code:club?.code||null,goal});set('bl-known',[...runs.map(x=>'r'+x.at),...favs.map(x=>'f'+fid(x))]);local()}
-const cloud=()=>queue=queue.then(merge).catch(()=>csay('Sync failed. It will retry next time.'));
+const cloud=()=>queue=queue.then(merge).catch(e=>csay('Sync failed ('+((e&&e.message)||'error')+'). It will retry next time.'));
 const clubSync=sync;sync=async()=>{await cloud();await clubSync();authUI()};
 function authUI(){$('out').classList.toggle('off',!signedIn());$('signnav').classList.toggle('off',signedIn());if(signedIn()&&document.querySelector('[data-go=signin]').classList.contains('on'))tab('club')}
 const wipe=()=>{fb?.signOut();for(const k of['bl-runs','bl-favs','bl-goal','bl-base','bl-known','bl-gone','bl-owner','bl-club','bl-auth','bl-live','bl-name','bl-start'])localStorage.removeItem(k);location.hash='';location.reload()};
