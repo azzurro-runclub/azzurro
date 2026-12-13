@@ -273,7 +273,7 @@ try{await api(c,`/clubs/${c.code}/members/${auth.uid}`,'PUT',stats(c));const d=a
 const members=Object.entries(d||{}),kings=crown(members),label=(id,m)=>(kings.includes(id)?'👑 ':'')+clean(m.name);
 const rows=members.map(([id,m])=>({id,who:label(id,m),...((weekly?thisWeek(m):m.all)||none)})).sort((a,b)=>b.pts-a.pts);
 $('members').replaceChildren(...rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b><br></span><i style="width:auto"></i>';const[a,b,p]=li.children;a.textContent=i+1;b.firstChild.textContent=x.who;b.append(`${x.n} run${x.n===1?'':'s'}, ${conv(x.km).toFixed(1)} ${unit()}`);p.textContent=x.pts+' pts';if(owner&&x.id!==auth.uid){const k=document.createElement('button');k.textContent='Remove';k.style.fontSize='14px';k.onclick=async()=>{if(!k.dataset.ok){k.dataset.ok=1;k.textContent='Sure?';return}try{await api(c,`/clubs/${c.code}/banned/${x.id}`,'PUT',true);await api(c,`/clubs/${c.code}/members/${x.id}`,'DELETE');sync()}catch(e){csay(why(e))}};li.append(k)}return li}));
-csay('')}catch{csay('Could not reach the club. Check your connection, or leave and sign in again.')}}
+csay('')}catch(e){csay('Could not reach the club ('+((e&&e.message)||'error')+'). Check your connection, or leave and sign in again.')}}
 function enter(c){club=c;set('bl-club',c);set('bl-db',c.db);set('bl-api',c.apiKey);$('name').value=c.me;set('bl-name',c.me);$('members').replaceChildren();sync()}
 const myName=()=>{const n=$('me').value.trim();if(!n){csay('Add your name first.');return''}if(dirty(n)){csay('That name isn’t allowed. Pick another.');return''}return n};
 $('create').onclick=async()=>{const me=myName(),db=DB_URL,apiKey=API_KEY;let title=$('cname').value.trim();if(!me)return;
@@ -302,7 +302,7 @@ $('list').replaceChildren(...all.map(([code,x])=>{const el=card(clean(x.name),[[
 if(!all.length)$('list').textContent='No clubs yet.'}catch{$('list').textContent='Could not load clubs. Check the database rules.'}}
 document.querySelector('[data-go=club]').addEventListener('click',list);
 $('leave').addEventListener('click',()=>setTimeout(list,1500));
-const fill=n=>{if(n&&!$('me').value)$('me').value=n.split(' ')[0].slice(0,20)};
+const fill=n=>{};
 let fb=null;try{firebase.initializeApp({apiKey:API_KEY,authDomain:'azzurro-01.firebaseapp.com'});fb=firebase.auth()}catch{}
 $('google').onclick=async()=>{if(!fb)return $('smsg').textContent=('Google sign-in didn’t load. Check your connection and reopen the app.');
 const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
