@@ -97,6 +97,49 @@ body{--dot:var(--gold)}body.th-mono{--dot:#4285f4}body.th-rosso,body.th-verde{--
 .flip.Rare .rays,.flip.Epic .rays,.flip.Legendary .rays{--rc:inherit}.flip.Rare{--x:#2f80ed}.flip.Epic{--x:#9b51e0}.flip.Legendary{--x:#e0a800}.flip .rays{--rc:var(--x,#dfe3ea)}@keyframes spin{to{transform:rotate(360deg)}}
 .stage{overflow:hidden;width:100%;justify-content:center;min-height:100%}.btns{display:flex;gap:10px;position:relative;margin-top:14px}.btns .line{color:#fff;border-color:#fff}#shopov:has(.stage){background:#05060af2;align-items:center}
 #shopov .stage{background:#05060a;align-self:stretch;margin:0;max-width:none}#shopov .btns button:not(.line){background:#fff;color:#111}
+
+/* Verde Fairway — heritage country-club treatment; typography intentionally unchanged */
+body.th-verde{
+  --navy:#183b2b; --ivory:#f5eedc; --blue:#e9dfc7; --gold:#ad9565; --dot:#d8c69d;
+  background-color:#f5eedc;
+  background-image:repeating-linear-gradient(90deg,#f5eedc 0 42px,#183b2b 42px 84px);
+  background-attachment:fixed;
+}
+body.th-verde header{background:#f5eedc;color:#183b2b;border-bottom:1px solid #ad9565;box-shadow:0 3px 14px #183b2b12}
+body.th-verde header:after{height:5px;bottom:-5px;background:repeating-linear-gradient(90deg,#183b2b 0 42px,#f5eedc 42px 84px)}
+body.th-verde .hero{color:#183b2b;background:repeating-linear-gradient(90deg,#183b2b 0 42px,#f5eedc 42px 84px);border-block:1px solid #ad9565;position:relative;isolation:isolate}
+body.th-verde .hero:before{content:"";position:absolute;inset:0;background:#f5eedc;opacity:.88;z-index:-1;clip-path:inset(0 10%);}
+body.th-verde .hero .big small{color:#183b2b}
+body.th-verde input[type=range]{accent-color:#183b2b}
+body.th-verde button{background:#183b2b;color:#f5eedc;border:1px solid #ad9565;box-shadow:0 2px 0 #ad9565}
+body.th-verde button.blue{background:#e9dfc7;color:#183b2b;border:1px solid #ad9565}
+body.th-verde button.line{background:transparent;color:#183b2b;border:1px solid #ad9565}
+body.th-verde input:not([type=range]){background:#fbf6e9;border-color:#ad9565;color:#183b2b}
+body.th-verde h2{border-bottom:3px double #ad9565}
+body.th-verde li{border-bottom-color:#183b2b24}
+body.th-verde #board li:first-child,body.th-verde #members li:first-child{background:#183b2b;color:#f5eedc;border:1px solid #ad9565}
+body.th-verde nav{background:#183b2b;border-top:2px solid #ad9565}
+body.th-verde nav button{color:#f5eedc;border-color:#ad9565}
+body.th-verde nav button.on{background:#e9dfc7;color:#183b2b;border-color:#f5eedc}
+body.th-verde .card{background:#fbf6e9;border-left-color:#ad9565;border-radius:3px;box-shadow:0 2px 8px #183b2b0d}
+body.th-verde .sub button{border-color:#ad9565}
+body.th-verde .sub button.on{background:#183b2b;color:#f5eedc}
+body.th-verde #map{border-color:#ad9565}
+body.th-verde .cover{border-color:#ad9565;background:repeating-linear-gradient(90deg,#183b2b 0 12px,#f5eedc 12px 24px);color:#f5eedc}
+body.th-verde #splash{background:repeating-linear-gradient(90deg,#183b2b 0 42px,#f5eedc 42px 84px)}
+body.th-verde #splash div{color:#f5eedc}
+body.th-verde #splash div:after{background:#ad9565}
+body.th-verde #splash svg .draw{stroke:#f5eedc}
+body.th-verde #splash svg circle{fill:#ad9565;stroke:#f5eedc}
+body.th-verde #loader .draw{stroke:#183b2b}
+body.th-verde header svg{background:#183b2b;border:1px solid #ad9565;border-radius:50%;padding:5px}
+body.th-verde header svg path{stroke:#f5eedc}
+body.th-verde header svg circle{fill:#ad9565;stroke:#f5eedc}
+body.th-verde button,body.th-verde .card,body.th-verde header,body.th-verde .hero{transition:background-color .35s ease,color .35s ease,box-shadow .35s ease}
+body.th-verde .hero{animation:heritageReveal .8s ease both}
+@keyframes heritageReveal{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.th-verde .hero{animation:none}}
+
 </style><style>
 /* ===== Christmas ===== */
 body.th-xmas{--navy:#0c3b24;--ivory:#fff9ef;--blue:#c8102e;--gold:#e0b84a}
@@ -291,7 +334,7 @@ async function shareCard(r){const data=drawCard(r).toDataURL('image/png'),bytes=
 try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=data;a.download=file.name;a.click()}}catch{}}
 function card(text,buttons){const c=document.createElement('div'),row=document.createElement('div');c.className='card';c.textContent=text;row.className='row';
 buttons.forEach(([label,fn,sure])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(sure&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}fn()};row.append(b)});c.append(row);return c}
-var THEMES=[['mono','Noir & Blanc','',['#0a0a0a','#ffffff']],['azzurro','Azzurro','Common',['#0a7ccf','#06285c']],['sabbia','Sabbia','Common',['#a9773f','#4a3b28']],['cielo','Cielo','Common',['#2a8fc4','#17496b']],['rosso','Rosso Corsa','Rare',['#c1121f','#3a0b0f']],['verde','Verde Fairway','Rare',['#1f7a4d','#0b3d2e']],['monaco','Monaco Noir','Epic',['#111111','#d4af37']],['tuscan','Tuscan Leather','Legendary',['#17110c','#d4b98f']],['candy','Candy Cane','Rare',['#d62839','#2e8b57']],['snow','Midnight Snow','Epic',['#3b82c4','#0a1630']],['xmas','Christmas','Legendary',['#c8102e','#0c3b24']]];
+var THEMES=[['mono','Noir & Blanc','',['#0a0a0a','#ffffff']],['azzurro','Azzurro','Common',['#0a7ccf','#06285c']],['sabbia','Sabbia','Common',['#a9773f','#4a3b28']],['cielo','Cielo','Common',['#2a8fc4','#17496b']],['rosso','Rosso Corsa','Rare',['#c1121f','#3a0b0f']],['verde','Verde Fairway','Rare',['#e9dfc7','#183b2b']],['monaco','Monaco Noir','Epic',['#111111','#d4af37']],['tuscan','Tuscan Leather','Legendary',['#17110c','#d4b98f']],['candy','Candy Cane','Rare',['#d62839','#2e8b57']],['snow','Midnight Snow','Epic',['#3b82c4','#0a1630']],['xmas','Christmas','Legendary',['#c8102e','#0c3b24']]];
 var PACKS={normal:{name:'Azzurro Pack',price:30,odds:{Common:60,Rare:27,Epic:10,Legendary:3},pool:['azzurro','sabbia','cielo','rosso','verde','monaco','tuscan']},gold:{name:'Christmas Gold Pack',price:60,odds:{Rare:60,Epic:30,Legendary:10},pool:['candy','snow','xmas']}};
 var OLDPRICE={azzurro:25,tuscan:250,rosso:150,verde:150,monaco:200,xmas:250};
 const legacy=owned=>owned.filter(x=>OLDPRICE[x]).map(x=>['old-'+x,OLDPRICE[x]]);
@@ -299,7 +342,7 @@ const roll=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
 function themeState(){const t=get('bl-theme',null)||{owned:['mono'],active:'mono',at:0,v:2};if(t.v!==2){t.v=2;t.owned=t.owned.filter(x=>x!=='azzurro');if(!t.owned.includes('mono'))t.owned.unshift('mono');if(!t.owned.includes(t.active))t.active='mono';set('bl-theme',t)}if(!t.packs){t.packs=legacy(t.owned);set('bl-theme',t)}return t}
 const cv=n=>getComputedStyle(document.body).getPropertyValue(n).trim()
 function applyTheme(){const t=themeState();[...document.body.classList].filter(c=>c.startsWith('th-')).forEach(c=>document.body.classList.remove(c));document.body.classList.add('th-'+t.active);themeIcon()}
-function themeIcon(){const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle=cv('--navy');g.fillRect(0,0,180,180);g.scale(180/68,180/68);g.translate(6,4);g.strokeStyle=cv('--ivory');g.lineWidth=6;g.lineCap=g.lineJoin='round';g.stroke(new Path2D('M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33'));g.fillStyle=cv('--dot');g.lineWidth=2;g.beginPath();g.arc(9,47,5.5,0,7);g.fill();g.stroke();const l=document.querySelector('link[rel="apple-touch-icon"]');if(l)l.href=c.toDataURL('image/png')}
+function themeIcon(){const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle=cv('--navy');g.fillRect(0,0,180,180);if(themeState().active==='verde'){g.strokeStyle=cv('--ivory');g.lineWidth=5;g.lineCap='round';g.beginPath();g.arc(90,91,57,Math.PI*.72,Math.PI*1.28);g.stroke();g.beginPath();g.arc(90,91,57,Math.PI*1.72,Math.PI*2.28);g.stroke();for(let i=0;i<7;i++){let a=Math.PI*.76+i*Math.PI*.075;let x=90+57*Math.cos(a),y=91+57*Math.sin(a);g.beginPath();g.ellipse(x,y,8,14,a+Math.PI/2,0,Math.PI*2);g.fillStyle=cv('--ivory');g.fill()}for(let i=0;i<7;i++){let a=Math.PI*1.76+i*Math.PI*.075;let x=90+57*Math.cos(a),y=91+57*Math.sin(a);g.beginPath();g.ellipse(x,y,8,14,a-Math.PI/2,0,Math.PI*2);g.fill()}g.fillStyle=cv('--ivory');g.font='bold 76px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText('V',90,91)}else{g.scale(180/68,180/68);g.translate(6,4);g.strokeStyle=cv('--ivory');g.lineWidth=6;g.lineCap=g.lineJoin='round';g.stroke(new Path2D('M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33'));g.fillStyle=cv('--dot');g.lineWidth=2;g.beginPath();g.arc(9,47,5.5,0,7);g.fill();g.stroke()}const l=document.querySelector('link[rel="apple-touch-icon"]');if(l)l.href=c.toDataURL('image/png')}
 function bal(){const t=themeState();return runs.reduce((a,r)=>a+r.pts,0)+(t.wins||[]).reduce((a,w)=>a+(w[0]==='c'?150:100),0)-t.packs.reduce((a,x)=>a+x[1],0)}
 function dash(){const dk=runs.reduce((a,r)=>a+r.km,0),secs=runs.reduce((a,r)=>a+(r.secs||0),0),tk=runs.filter(r=>r.secs).reduce((a,r)=>a+r.km,0),lg=runs.reduce((a,r)=>Math.max(a,r.km),0);
 const items=[['Distance',conv(dk).toFixed(1)+' '+unit()],['Time',secs?clock(secs):'–'],['Runs',runs.length],['Avg pace',tk&&secs?clock(secs/conv(tk))+' /'+unit():'–'],['Longest',conv(lg).toFixed(1)+' '+unit()],['Points',Math.max(0,bal())]];
