@@ -97,7 +97,38 @@ body{--dot:var(--gold)}body.th-mono{--dot:#4285f4}body.th-rosso,body.th-verde{--
 .flip.Rare .rays,.flip.Epic .rays,.flip.Legendary .rays{--rc:inherit}.flip.Rare{--x:#2f80ed}.flip.Epic{--x:#9b51e0}.flip.Legendary{--x:#e0a800}.flip .rays{--rc:var(--x,#dfe3ea)}@keyframes spin{to{transform:rotate(360deg)}}
 .stage{overflow:hidden;width:100%;justify-content:center;min-height:100%}.btns{display:flex;gap:10px;position:relative;margin-top:14px}.btns .line{color:#fff;border-color:#fff}#shopov:has(.stage){background:#05060af2;align-items:center}
 #shopov .stage{background:#05060a;align-self:stretch;margin:0;max-width:none}#shopov .btns button:not(.line){background:#fff;color:#111}
-</style></head><body>
+</style><style>
+/* ===== Christmas ===== */
+body.th-xmas{--navy:#0c3b24;--ivory:#fff9ef;--blue:#c8102e;--gold:#e0b84a}
+body.th-xmas header,body.th-xmas #splash{background:radial-gradient(circle,#fff 0 1.7px,transparent 2.7px) 0 0/46px 46px,radial-gradient(circle,#ffffffcc 0 1.1px,transparent 2.1px) 13px 17px/29px 29px,radial-gradient(circle,#ffffff99 0 2.1px,transparent 3.2px) 7px 5px/71px 71px,linear-gradient(160deg,#165c37,#0a2d1b);animation:xsnow 5s linear infinite}
+@keyframes xsnow{to{background-position:0 46px,13px 46px,7px 76px,0 0}}
+body.th-xmas header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;pointer-events:none;z-index:1;background:radial-gradient(circle at 12px 8px,#ff4d5a 0 4px,transparent 5px) 0 0/96px 14px,radial-gradient(circle at 36px 8px,#ffd24d 0 4px,transparent 5px) 0 0/96px 14px,radial-gradient(circle at 60px 8px,#5ee08a 0 4px,transparent 5px) 0 0/96px 14px,radial-gradient(circle at 84px 8px,#6db8ff 0 4px,transparent 5px) 0 0/96px 14px,linear-gradient(transparent 7px,rgba(0,0,0,.45) 7px 8px,transparent 8px) 0 0/100% 14px;filter:drop-shadow(0 0 3px rgba(255,255,255,.6));animation:xtwinkle 1.4s ease-in-out infinite alternate}
+@keyframes xtwinkle{from{opacity:1}to{opacity:.55}}
+body.th-xmas .hero{background:linear-gradient(115deg,transparent 78%,#e0b84a 78% 81%,transparent 81% 83%,#e0b84a 83% 84.5%,transparent 84.5%),repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 22px,transparent 22px 44px),#c8102e}
+body.th-xmas nav{background:linear-gradient(#0f4a2c,#0a2d1b);border-top:2px solid var(--gold)}
+body.th-xmas button:not(.line):not(nav button){box-shadow:inset 0 0 0 2px var(--gold)}
+body.th-xmas #board li:first-child,body.th-xmas #members li:first-child{background:linear-gradient(135deg,#0c3b24,#165c37)}
+/* ===== Midnight Snow ===== */
+body.th-snow{--navy:#0a1630;--ivory:#eaf3ff;--blue:#3b82c4;--gold:#a9d4ff}
+body.th-snow header,body.th-snow .hero,body.th-snow #splash{background-image:radial-gradient(1.2px 1.2px at 8% 30%,#fff,transparent),radial-gradient(1px 1px at 22% 70%,#fff,transparent),radial-gradient(1.4px 1.4px at 41% 25%,#fff,transparent),radial-gradient(1px 1px at 58% 60%,#fff,transparent),radial-gradient(1.3px 1.3px at 74% 35%,#fff,transparent),radial-gradient(1px 1px at 90% 72%,#fff,transparent),radial-gradient(ellipse 55% 140% at 25% 0,rgba(70,255,190,.4),transparent 70%),radial-gradient(ellipse 50% 130% at 70% 0,rgba(150,110,255,.45),transparent 70%),linear-gradient(180deg,#040a1c,#12306b);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,200% 100%,200% 100%,100% 100%;background-repeat:no-repeat;background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 0,100% 0,0 0;background-color:#0a1630;animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 0,0% 0,0 0}}
+body.th-snow header::before,body.th-snow .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2.6px) 0 0/97px 97px,radial-gradient(circle at 70% 60%,#ffffffcc 0 1px,transparent 2px) 0 0/61px 61px,radial-gradient(circle at 40% 82%,#ffffffaa 0 2px,transparent 3.2px) 0 0/133px 133px;animation:snowfall 7s linear infinite}
+@keyframes snowfall{to{background-position:0 97px,0 61px,0 133px}}
+body.th-snow .hero{position:relative;overflow:hidden}body.th-snow .hero>*{position:relative}
+body.th-snow nav{background:linear-gradient(#0d1d3f,#050c1f);border-top:1px solid #a9d4ff66}
+body.th-snow button:not(.line):not(nav button){box-shadow:inset 0 0 0 1.5px #a9d4ff88}
+body.th-snow button.blue{background:linear-gradient(180deg,#5aa7e8,#2f6fb0)}
+body.th-snow #board li:first-child,body.th-snow #members li:first-child{background:linear-gradient(135deg,#0a1630,#1c3d7a)}
+/* ===== Monaco Noir ===== */
+body.th-monaco{--navy:#0a0a0a;--ivory:#f4f1ea;--blue:#0a0a0a;--gold:#d4af37}
+body.th-monaco header,body.th-monaco #splash{background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 100%/8px 8px repeat-x,radial-gradient(#000 15%,transparent 16%) 0 0/8px 8px,radial-gradient(#000 15%,transparent 16%) 4px 4px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 0 1px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 4px 5px/8px 8px,#1a1a1a}
+body.th-monaco header::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(212,175,55,.4) 50%,transparent 58%) 150% 0/250% 100% no-repeat;animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
+body.th-monaco .hero{background:linear-gradient(115deg,transparent 80%,#d4af37 80% 82%,transparent 82% 85%,#d4af37 85% 86%,transparent 86%),radial-gradient(#000 15%,transparent 16%) 0 0/8px 8px,radial-gradient(#000 15%,transparent 16%) 4px 4px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 0 1px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 4px 5px/8px 8px,#1a1a1a}
+body.th-monaco nav{background:#0a0a0a;border-top:2px solid var(--gold)}body.th-monaco nav .on{background:var(--gold);color:#0a0a0a}
+body.th-monaco button:not(.line):not(nav button){box-shadow:inset 0 0 0 2px var(--gold)}
+</style>
+</head><body>
 <script>try{const t=JSON.parse(localStorage.getItem('bl-theme'));document.body.classList.add('th-'+(t&&t.active||'mono'))}catch(e){document.body.classList.add('th-mono')}</script><div id="splash" aria-hidden="true"><svg width="132" height="132" viewBox="0 0 56 56"><path class="draw" pathLength="1" d="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="33" r="5.5" fill="#4285f4" stroke="#fff" stroke-width="2"></circle></svg><div>AZZURRO</div></div><script>(()=>{const l=document.querySelector('#splash .draw'),c=document.querySelector('#splash circle'),len=l.getTotalLength();const step=()=>{const off=parseFloat(getComputedStyle(l).strokeDashoffset)||0,q=l.getPointAtLength(-off*len);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);if(off<0)requestAnimationFrame(step)};step()})()</script>
 <header>
 <svg width="56" height="56" viewBox="0 0 56 56" aria-label="Azzurro logo"><path d="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="47" r="5.5" fill="#4285f4" stroke="#fff" stroke-width="2"/></svg>
@@ -248,7 +279,7 @@ async function shareCard(r){const data=drawCard(r).toDataURL('image/png'),bytes=
 try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=data;a.download=file.name;a.click()}}catch{}}
 function card(text,buttons){const c=document.createElement('div'),row=document.createElement('div');c.className='card';c.textContent=text;row.className='row';
 buttons.forEach(([label,fn,sure])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(sure&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}fn()};row.append(b)});c.append(row);return c}
-var THEMES=[['mono','Noir & Blanc','',['#0a0a0a','#ffffff']],['azzurro','Azzurro','Common',['#0a7ccf','#06285c']],['sabbia','Sabbia','Common',['#a9773f','#4a3b28']],['cielo','Cielo','Common',['#2a8fc4','#17496b']],['rosso','Rosso Corsa','Rare',['#c1121f','#3a0b0f']],['verde','Verde Fairway','Rare',['#1f7a4d','#0b3d2e']],['monaco','Monaco Noir','Epic',['#111111','#d4af37']],['tuscan','Tuscan Leather','Legendary',['#17110c','#d4b98f']],['candy','Candy Cane','Rare',['#d62839','#2e8b57']],['snow','Midnight Snow','Epic',['#12233f','#9fb8d0']],['xmas','Christmas','Legendary',['#b3202a','#0f4d2e']]];
+var THEMES=[['mono','Noir & Blanc','',['#0a0a0a','#ffffff']],['azzurro','Azzurro','Common',['#0a7ccf','#06285c']],['sabbia','Sabbia','Common',['#a9773f','#4a3b28']],['cielo','Cielo','Common',['#2a8fc4','#17496b']],['rosso','Rosso Corsa','Rare',['#c1121f','#3a0b0f']],['verde','Verde Fairway','Rare',['#1f7a4d','#0b3d2e']],['monaco','Monaco Noir','Epic',['#111111','#d4af37']],['tuscan','Tuscan Leather','Legendary',['#17110c','#d4b98f']],['candy','Candy Cane','Rare',['#d62839','#2e8b57']],['snow','Midnight Snow','Epic',['#3b82c4','#0a1630']],['xmas','Christmas','Legendary',['#c8102e','#0c3b24']]];
 var PACKS={normal:{name:'Azzurro Pack',price:30,odds:{Common:60,Rare:27,Epic:10,Legendary:3},pool:['azzurro','sabbia','cielo','rosso','verde','monaco','tuscan']},gold:{name:'Christmas Gold Pack',price:60,odds:{Rare:60,Epic:30,Legendary:10},pool:['candy','snow','xmas']}};
 var OLDPRICE={azzurro:25,tuscan:250,rosso:150,verde:150,monaco:200,xmas:250};
 const legacy=owned=>owned.filter(x=>OLDPRICE[x]).map(x=>['old-'+x,OLDPRICE[x]]);
