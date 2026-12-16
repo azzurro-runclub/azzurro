@@ -110,14 +110,16 @@ body.th-xmas button:not(.line):not(nav button){box-shadow:inset 0 0 0 2px var(--
 body.th-xmas #board li:first-child,body.th-xmas #members li:first-child{background:linear-gradient(135deg,#0c3b24,#165c37)}
 /* ===== Midnight Snow ===== */
 body.th-snow{--navy:#0a1630;--ivory:#eaf3ff;--blue:#3b82c4;--gold:#a9d4ff}
-body.th-snow header,body.th-snow .hero,body.th-snow #splash{background-image:radial-gradient(1.2px 1.2px at 8% 30%,#fff,transparent),radial-gradient(1px 1px at 22% 70%,#fff,transparent),radial-gradient(1.4px 1.4px at 41% 25%,#fff,transparent),radial-gradient(1px 1px at 58% 60%,#fff,transparent),radial-gradient(1.3px 1.3px at 74% 35%,#fff,transparent),radial-gradient(1px 1px at 90% 72%,#fff,transparent),radial-gradient(ellipse 55% 140% at 25% 0,rgba(70,255,190,.4),transparent 70%),radial-gradient(ellipse 50% 130% at 70% 0,rgba(150,110,255,.45),transparent 70%),linear-gradient(180deg,#040a1c,#12306b);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,200% 100%,200% 100%,100% 100%;background-repeat:no-repeat;background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 0,100% 0,0 0;background-color:#0a1630;animation:aurora 9s ease-in-out infinite alternate}
+body.th-snow header,body.th-snow .hero,body.th-snow #splash{background-image:radial-gradient(1.2px 1.2px at 8% 30%,#fff,transparent),radial-gradient(1px 1px at 22% 70%,#fff,transparent),radial-gradient(1.4px 1.4px at 41% 25%,#fff,transparent),radial-gradient(1px 1px at 58% 60%,#fff,transparent),radial-gradient(1.3px 1.3px at 74% 35%,#fff,transparent),radial-gradient(1px 1px at 90% 72%,#fff,transparent),radial-gradient(ellipse 55% 140% at 25% 0,rgba(70,255,190,.4),transparent 70%),radial-gradient(ellipse 50% 130% at 70% 0,rgba(150,110,255,.45),transparent 70%),linear-gradient(180deg,#040a1c,#12306b);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,200% 100%,200% 100%,100% 100%;background-repeat:no-repeat;background-position:0 0,0 0,0 0,0 0,0 0,0 0,0% 0,100% 0,0 0;background-color:#0a1630}
 @keyframes aurora{to{background-position:0 0,0 0,0 0,0 0,0 0,0 0,100% 0,0% 0,0 0}}
 body.th-snow header::before,body.th-snow .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2.6px) 0 0/97px 97px,radial-gradient(circle at 70% 60%,#ffffffcc 0 1px,transparent 2px) 0 0/61px 61px,radial-gradient(circle at 40% 82%,#ffffffaa 0 2px,transparent 3.2px) 0 0/133px 133px;animation:snowfall 7s linear infinite}
 @keyframes snowfall{to{background-position:0 97px,0 61px,0 133px}}
 body.th-snow .hero{position:relative;overflow:hidden}body.th-snow .hero>*{position:relative}
 body.th-snow nav{background:linear-gradient(#0d1d3f,#050c1f);border-top:1px solid #a9d4ff66}
 body.th-snow button:not(.line):not(nav button){box-shadow:inset 0 0 0 1.5px #a9d4ff88}
-body.th-snow button.blue{background:linear-gradient(180deg,#5aa7e8,#2f6fb0)}
+body.th-snow button.blue{background:linear-gradient(180deg,#3a7dbf,#174a87)}
+body.th-snow nav .on{background:#1d539a}
+.r.Epic{color:#b784f3}
 body.th-snow #board li:first-child,body.th-snow #members li:first-child{background:linear-gradient(135deg,#0a1630,#1c3d7a)}
 /* ===== Monaco Noir ===== */
 body.th-monaco{--navy:#0a0a0a;--ivory:#f4f1ea;--blue:#0a0a0a;--gold:#d4af37}
@@ -127,6 +129,14 @@ body.th-monaco header::before{content:"";position:absolute;inset:0;pointer-event
 body.th-monaco .hero{background:linear-gradient(115deg,transparent 80%,#d4af37 80% 82%,transparent 82% 85%,#d4af37 85% 86%,transparent 86%),radial-gradient(#000 15%,transparent 16%) 0 0/8px 8px,radial-gradient(#000 15%,transparent 16%) 4px 4px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 0 1px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 4px 5px/8px 8px,#1a1a1a}
 body.th-monaco nav{background:#0a0a0a;border-top:2px solid var(--gold)}body.th-monaco nav .on{background:var(--gold);color:#0a0a0a}
 body.th-monaco button:not(.line):not(nav button){box-shadow:inset 0 0 0 2px var(--gold)}
+/* Midnight Snow: dark page */
+body.th-snow{background:#0a1630;color:#eaf3ff}
+body.th-snow input:not([type=range]){background:#0d1d3f;color:#eaf3ff;border-color:#a9d4ff66}
+body.th-snow input::placeholder{color:#8fb0d4}
+body.th-snow .card{background:#12254a;color:#eaf3ff;border-left-color:#5aa7e8}
+body.th-snow .sw{background:#12254a;border-color:#a9d4ff66}
+body.th-snow li{border-bottom-color:rgba(169,212,255,.2)}
+body.th-snow progress{accent-color:#5aa7e8}
 /* keep the loading screen's own fade-out */
 body.th-xmas #splash,body.th-snow #splash{animation:leave .35s ease 1.6s forwards}
 </style>
@@ -492,4 +502,5 @@ $('refresh').addEventListener('click',()=>{if(sv==='y')show27()});
 
 authUI();if(!signedIn())tab('signin');
 applyTheme();fillName();sync();flush27();
+setTimeout(()=>document.getElementById('splash')?.remove(),3500);
 </script></body></html>
