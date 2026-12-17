@@ -123,7 +123,7 @@ body.th-snow nav .on{background:#1d539a}
 body.th-snow #board li:first-child,body.th-snow #members li:first-child{background:linear-gradient(135deg,#0a1630,#1c3d7a)}
 /* ===== Monaco Noir ===== */
 body.th-monaco{--navy:#0a0a0a;--ivory:#f4f1ea;--blue:#0a0a0a;--gold:#d4af37}
-body.th-monaco header,body.th-monaco #splash{background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 100%/8px 8px repeat-x,radial-gradient(#000 15%,transparent 16%) 0 0/8px 8px,radial-gradient(#000 15%,transparent 16%) 4px 4px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 0 1px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 4px 5px/8px 8px,#1a1a1a}
+body.th-monaco header,body.th-monaco #splash{background:radial-gradient(#000 15%,transparent 16%) 0 0/8px 8px,radial-gradient(#000 15%,transparent 16%) 4px 4px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 0 1px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 4px 5px/8px 8px,#1a1a1a}
 body.th-monaco header::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(212,175,55,.4) 50%,transparent 58%) 150% 0/250% 100% no-repeat;animation:sheen 5s ease-in-out infinite}
 @keyframes sheen{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
 body.th-monaco .hero{background:linear-gradient(115deg,transparent 80%,#d4af37 80% 82%,transparent 82% 85%,#d4af37 85% 86%,transparent 86%),radial-gradient(#000 15%,transparent 16%) 0 0/8px 8px,radial-gradient(#000 15%,transparent 16%) 4px 4px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 0 1px/8px 8px,radial-gradient(rgba(255,255,255,.09) 15%,transparent 20%) 4px 5px/8px 8px,#1a1a1a}
@@ -139,6 +139,16 @@ body.th-snow li{border-bottom-color:rgba(169,212,255,.2)}
 body.th-snow progress{accent-color:#5aa7e8}
 /* keep the loading screen's own fade-out */
 body.th-xmas #splash,body.th-snow #splash{animation:leave .35s ease 1.6s forwards}
+body.th-verde{--navy:#1f4d2b;--ivory:#f5f0dc;--blue:#1f4d2b;--gold:#b59a5a;--dot:#b59a5a}
+body.th-verde header,body.th-verde #splash{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(245,240,220,.13) 22px 23px,transparent 23px 27px,rgba(181,154,90,.3) 27px 28px,transparent 28px 40px),#1f4d2b}
+body.th-verde .hero{background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 28px,transparent 28px 56px),#1f4d2b;box-shadow:inset 0 0 0 5px #1f4d2b,inset 0 0 0 6px #b59a5a,inset 0 0 0 9px #1f4d2b,inset 0 0 0 10px #f5f0dc80}
+body.th-verde nav{background:#f5f0dc;border-top:4px double #1f4d2b}body.th-verde nav button{color:#1f4d2b}body.th-verde nav .on{background:#1f4d2b;color:#f5f0dc}
+body.th-verde button:not(.line):not(nav button):not(.sub button){box-shadow:inset 0 0 0 2px #1f4d2b,inset 0 0 0 3px #b59a5a}
+body.th-monaco header{isolation:isolate}
+body.th-monaco header>svg~*:last-child::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:130px;pointer-events:none;background:conic-gradient(#f4f1ea 25%,#0a0a0a 0 50%,#f4f1ea 0 75%,#0a0a0a 0) 0 0/18px 18px;opacity:.5;-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+body.th-riviera{--navy:#0d6e70;--ivory:#fff4e0;--blue:#d9603b;--gold:#0f8b8d;--dot:#7fe0d6}
+body.th-riviera header,body.th-riviera #splash{background:repeating-linear-gradient(90deg,#d9603b 0 40px,#fff4e0 40px 43px,#0f8b8d 43px 49px,#fff4e0 49px 52px)}
+body.th-riviera .hero{background:linear-gradient(170deg,transparent 72%,#fff4e0 72% 74%,#d9603b 74% 82%,#fff4e0 82% 84%,transparent 84%),#0d6e70}
 </style>
 </head><body>
 <script>try{const t=JSON.parse(localStorage.getItem('bl-theme'));document.body.classList.add('th-'+(t&&t.active||'mono'))}catch(e){document.body.classList.add('th-mono')}</script><div id="splash" aria-hidden="true"><svg width="132" height="132" viewBox="0 0 56 56"><path class="draw" pathLength="1" d="M9 47L23 13Q28 3 33 13L46 41C50 50 41 53 37 45C32 35 24 30 16 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="33" r="5.5" fill="#4285f4" stroke="#fff" stroke-width="2"></circle></svg><div>AZZURRO</div></div><script>(()=>{const l=document.querySelector('#splash .draw'),c=document.querySelector('#splash circle'),len=l.getTotalLength();const step=()=>{const off=parseFloat(getComputedStyle(l).strokeDashoffset)||0,q=l.getPointAtLength(-off*len);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);if(off<0)requestAnimationFrame(step)};step()})()</script>
@@ -291,8 +301,8 @@ async function shareCard(r){const data=drawCard(r).toDataURL('image/png'),bytes=
 try{if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});else{const a=document.createElement('a');a.href=data;a.download=file.name;a.click()}}catch{}}
 function card(text,buttons){const c=document.createElement('div'),row=document.createElement('div');c.className='card';c.textContent=text;row.className='row';
 buttons.forEach(([label,fn,sure])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(sure&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}fn()};row.append(b)});c.append(row);return c}
-var THEMES=[['mono','Noir & Blanc','',['#0a0a0a','#ffffff']],['azzurro','Azzurro','Common',['#0a7ccf','#06285c']],['sabbia','Sabbia','Common',['#a9773f','#4a3b28']],['cielo','Cielo','Common',['#2a8fc4','#17496b']],['rosso','Rosso Corsa','Rare',['#c1121f','#3a0b0f']],['verde','Verde Fairway','Rare',['#1f7a4d','#0b3d2e']],['monaco','Monaco Noir','Epic',['#111111','#d4af37']],['tuscan','Tuscan Leather','Legendary',['#17110c','#d4b98f']],['candy','Candy Cane','Rare',['#d62839','#2e8b57']],['snow','Midnight Snow','Epic',['#3b82c4','#0a1630']],['xmas','Christmas','Legendary',['#c8102e','#0c3b24']]];
-var PACKS={normal:{name:'Azzurro Pack',price:30,odds:{Common:60,Rare:27,Epic:10,Legendary:3},pool:['azzurro','sabbia','cielo','rosso','verde','monaco','tuscan']},gold:{name:'Christmas Gold Pack',price:60,odds:{Rare:60,Epic:30,Legendary:10},pool:['candy','snow','xmas']}};
+var THEMES=[['mono','Noir & Blanc','',['#0a0a0a','#ffffff']],['azzurro','Azzurro','Common',['#0a7ccf','#06285c']],['sabbia','Sabbia','Common',['#a9773f','#4a3b28']],['cielo','Cielo','Common',['#2a8fc4','#17496b']],['rosso','Rosso Corsa','Rare',['#c1121f','#3a0b0f']],['riviera','Riviera','Rare',['#d9603b','#0f8b8d']],['verde','Verde Fairway','Epic',['#1f7a4d','#0b3d2e']],['monaco','Monaco Noir','Epic',['#111111','#d4af37']],['tuscan','Tuscan Leather','Legendary',['#17110c','#d4b98f']],['candy','Candy Cane','Rare',['#d62839','#2e8b57']],['snow','Midnight Snow','Epic',['#3b82c4','#0a1630']],['xmas','Christmas','Legendary',['#c8102e','#0c3b24']]];
+var PACKS={normal:{name:'Azzurro Pack',price:30,odds:{Common:60,Rare:27,Epic:10,Legendary:3},pool:['azzurro','sabbia','cielo','rosso','riviera','verde','monaco','tuscan']},gold:{name:'Christmas Gold Pack',price:60,odds:{Rare:60,Epic:30,Legendary:10},pool:['candy','snow','xmas']}};
 var OLDPRICE={azzurro:25,tuscan:250,rosso:150,verde:150,monaco:200,xmas:250};
 const legacy=owned=>owned.filter(x=>OLDPRICE[x]).map(x=>['old-'+x,OLDPRICE[x]]);
 const roll=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
@@ -388,13 +398,13 @@ return' Last month’s winner: '+won.map(([,m])=>clean(m.name)).join(' and ')+'.
 async function clubRace(c){const mp=`/board/${c.code}/${auth.uid}`,now=monthStats(runs.filter(r=>r.name.toLowerCase()===c.me.toLowerCase())),old=await api(c,mp);
 if(!(old&&(old.k===now.pk||old.pk===now.pk)))now.pkm=0;await api(c,mp,'PUT',now);
 const dir=await api(c,'/directory')||{},board=await api(c,'/board')||{},last=mkey(-1);
-const total=(code,k)=>Object.values(board[code]||{}).reduce((t,m)=>t+moKm({m},k),0),rank=k=>Object.keys(dir).map(code=>({code,name:dir[code].name,km:total(code,k)})).filter(x=>x.km>0).sort((a,b)=>b.km-a.km);
-const prev=last<'2026-12'?[]:rank(last),won=prev.length>1?prev.filter(x=>x.km===prev[0].km):[];
+const total=(code,k)=>Object.values(board[code]||{}).reduce((t,m)=>t+moKm({m},k),0),rank=k=>Object.keys(dir).map(code=>({code,name:dir[code].name,km:total(code,k)})).sort((a,b)=>b.km-a.km);
+const prev=last<'2026-12'?[]:rank(last).filter(x=>x.km>0),won=prev.length>1?prev.filter(x=>x.km===prev[0].km):[];
 if(won.some(x=>x.code===c.code)&&moKm({m:board[c.code]?.[auth.uid]},last)>0){const t=themeState(),w='c'+last;if(!(t.wins||[]).includes(w)){t.wins=[...(t.wins||[]),w];set('bl-theme',t);render();sync()}}
 return{rows:rank(mkey()),won,listed:!!dir[c.code]}}
 async function showRace(c){$('vsclubs').classList.toggle('off',!monthly);try{const r=await clubRace(c);if(club!==c)return;
-$('vsmsg').textContent=(r.listed?'The top club’s runners get 150 points each.':'Only public clubs compete.')+(r.won.length?' Last month’s winner: '+r.won.map(x=>clean(x.name)).join(' and ')+'.':'');
-$('clubs').replaceChildren(...r.rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b></span><i style="width:auto"></i>';const[a,b,d]=li.children;a.textContent=i+1;b.firstChild.textContent=clean(x.name);d.textContent=conv(x.km).toFixed(1)+' '+unit();return li}))}
+$('vsmsg').textContent=(r.listed?'The top club’s runners get 150 points each.':'Your club is private, so it isn’t in the race. The owner can tap Make club public.')+(r.won.length?' Last month’s winner: '+r.won.map(x=>clean(x.name)).join(' and ')+'.':'');
+$('clubs').replaceChildren(...r.rows.map((x,i)=>{const li=document.createElement('li');li.innerHTML='<i></i><span><b></b></span><i style="width:auto"></i>';const[a,b,d]=li.children;a.textContent=i+1;b.firstChild.textContent=clean(x.name)+(x.code===c.code?' (you)':'');d.textContent=conv(x.km).toFixed(1)+' '+unit();return li}))}
 catch(e){$('clubs').replaceChildren();$('vsmsg').textContent='Club leaderboard isn’t set up yet ('+e.message+').'}}
 function stats(c){const mine=runs.filter(r=>r.name.toLowerCase()===c.me.toLowerCase()),sum=a=>({pts:a.reduce((t,r)=>t+r.pts,0),km:a.reduce((t,r)=>t+r.km,0),n:a.length});
 return{name:c.me,week:monday(),w:sum(mine.filter(r=>r.at>=monday())),prev:sum(mine.filter(r=>r.at>=monday()-6048e5&&r.at<monday())),all:sum(mine),m:monthStats(mine)}}
@@ -409,7 +419,7 @@ const thisWeek=m=>near(m.week,monday())?m.w||none:none;
 const lastWeek=m=>near(m.week,monday())?m.prev||none:near(m.week,monday()-6048e5)?m.w||none:none;
 function crown(members){for(const f of[thisWeek,lastWeek]){const top=Math.max(0,...members.map(([,m])=>f(m).pts));if(top)return members.filter(([,m])=>f(m).pts===top).map(([id])=>id)}return[]}
 async function sync(){fillName();const on=signedIn();$('need').classList.toggle('off',on);$('setup').classList.toggle('off',!on||!!club);$('mine').classList.toggle('off',!on||!club);panes();if(!on||!club)return;const c=club;$('title').textContent=clean(c.title);badge($('title'),c.title);
-try{const mp=`/clubs/${c.code}/members/${auth.uid}`;try{await api(c,mp,'PUT',stats(c))}catch(e){const{m,...old}=stats(c);await api(c,mp,'PUT',old)}const d=await api(c,`/clubs/${c.code}/members`);const owner=await api(c,'/owners/'+auth.uid)===c.code;let listed=owner&&!!await api(c,'/directory/'+c.code);if(listed&&official(c.title)){await api(c,'/directory/'+c.code,'DELETE');listed=false}if(club!==c)return;$('vis').classList.toggle('off',!owner||official(c.title));$('vis').textContent=listed?'Make club private':'Make club public';$('vis').onclick=async()=>{try{await api(c,'/directory/'+c.code,listed?'DELETE':'PUT',listed?undefined:official(c.title)?{name:c.title,verified:true}:{name:c.title});sync()}catch(e){csay(why(e))}};
+try{const mp=`/clubs/${c.code}/members/${auth.uid}`;try{await api(c,mp,'PUT',stats(c))}catch(e){const{m,...old}=stats(c);await api(c,mp,'PUT',old)}const d=await api(c,`/clubs/${c.code}/members`);const owner=await api(c,'/owners/'+auth.uid)===c.code;let listed=owner&&!!await api(c,'/directory/'+c.code);if(club!==c)return;$('vis').classList.toggle('off',!owner);$('vis').textContent=listed?'Make club private':'Make club public';$('vis').onclick=async()=>{try{await api(c,'/directory/'+c.code,listed?'DELETE':'PUT',listed?undefined:official(c.title)?{name:c.title,verified:true}:{name:c.title});sync()}catch(e){csay(why(e))}};
 const members=Object.entries(d||{}),kings=crown(members),label=(id,m)=>(kings.includes(id)?'👑 ':'')+clean(m.name);
 const rows=members.map(([id,m])=>({id,who:label(id,m),...((weekly?thisWeek(m):m.all)||none),mk:moKm(m,mkey())})).sort((a,b)=>monthly?b.mk-a.mk:b.pts-a.pts);
 $('mowin').textContent=monthly?'Most distance in your club this month wins 100 points.'+monthWin(members):(monthWin(members),'');
