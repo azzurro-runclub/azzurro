@@ -537,7 +537,7 @@ async function flush27(){if(!signedIn())return;const q=get('bl-q27',[]);if(!q.le
 var sv='w',showAll=false,champ=null;
 var OWNER='param8patel@gmail.com';
 function isOwner(){try{return JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).email===OWNER}catch{return false}}
-async function claim27(){if(!signedIn())return;try{const w=await api(acct(),'/contest/y2027/winner');champ=w&&w.uid?w:null;const won=champ&&champ.uid===auth.uid;if(won||isOwner()){const t=themeState();if(!t.owned.includes('bianco')){t.owned.push('bianco');set('bl-theme',t);render();sync();csay(won?'You won the 2027 challenge! Bianco Canto is unlocked in your Shop.':'Bianco Canto is unlocked in your Shop.')}}}catch{}}
+async function claim27(){if(!signedIn())return;let won=false;try{const w=await api(acct(),'/contest/y2027/winner');champ=w&&w.uid?w:null;won=!!(champ&&champ.uid===auth.uid)}catch{}try{if(won||isOwner()){const t=themeState();if(!t.owned.includes('bianco')){t.owned.push('bianco');set('bl-theme',t);render();sync();csay(won?'You won the 2027 challenge! Bianco Canto is unlocked in your Shop.':'Bianco Canto is unlocked in your Shop.')}}}catch{}}
 function seg(){document.querySelectorAll('#seg [data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===sv));$('members').classList.toggle('off',sv==='y');$('c27').classList.toggle('off',sv!=='y');$('mowin').classList.toggle('off',sv!=='m');$('vsclubs').classList.toggle('off',sv!=='m');$('allrows').classList.toggle('off',!$('allrows').dataset.more)}
 async function show27(){const el=$('c27');if(Date.now()<C27[0]){el.textContent='Starts January 1, 2027 (Central Time). Only runs tracked with GPS count.';return}
 if(!signedIn()){el.textContent='Sign in to see the standings.';return}
